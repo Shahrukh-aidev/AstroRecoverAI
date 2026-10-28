@@ -1,136 +1,156 @@
+<div align="center">
+
 # AstroRecover AI
 
-**Deep Learning-Based Autonomous Recovery of Degraded Scientific Imagery**
+### Recovering scientific imagery under simulated data loss
 
-AstroRecover AI is a research project investigating whether degradation-aware image restoration and uncertainty-guided, application-level retransmission can recover useful images while reducing the amount of data requested again.
+A research prototype for studying how image chunk loss, retransmission policies, and deep-learning-based restoration can work together when scientific images are degraded during transmission.
 
-> Research principle: never claim a reconstruction is scientifically trustworthy merely because it looks sharp.
+**Status: Early prototype · CPU-compatible · Research in progress**
 
-## Current status
+</div>
 
-This repository is the **starter scaffold**. It contains a runnable chunk-loss simulation, baseline recovery path, metric utilities, a small U-Net architecture, tests, and project conventions. It does **not** yet contain trained weights, validated uncertainty calibration, NAFNet/Restormer integration, or experimental evidence for retransmission savings. These will be added and evaluated incrementally.
+---
 
-## MVP
+## Why this project exists
 
-The first MVP will:
+Scientific images can be large, and transmission failures can leave parts of an image unavailable. AstroRecover AI provides an experimental environment to simulate missing image chunks, measure image-quality degradation, and test recovery strategies.
 
-1. Read a supported image (initially PNG/JPEG; FITS support is optional).
-2. Split it into numbered application-level tiles.
-3. Simulate a controlled tile-loss ratio using a fixed random seed.
-4. Assemble the received image and document which tile IDs are missing.
-5. Run a transparent baseline policy that requests missing chunks.
-6. Report image quality before and after recovery and account for bytes requested.
-7. Save the output image, a missing-tile mask, and a machine-readable JSON report.
+The central research question is:
 
-The initial all-missing-chunks policy is a correctness baseline, **not** the final selective policy. It is expected to recover all missing chunks and therefore does not demonstrate retransmission reduction versus that same baseline. Later experiments must quantify the image-quality/retransmission trade-off.
+> Can a recovery system preserve useful scientific image quality while requesting fewer bytes than simply retransmitting every missing chunk?
 
-## Repository layout
+That question is still under investigation. The current baseline requests all missing chunks and verifies exact recovery after retransmission; it does **not** yet demonstrate retransmission savings.
+
+## Current baseline
+
+The first end-to-end smoke test uses a synthetic 256 × 256 RGB image and 32 × 32 pixel chunks.
+
+| Measurement | Example run |
+|---|---:|
+| Random seed | `42` |
+| Total chunks | `64` |
+| Missing chunks | `19` |
+| Actual missing-chunk ratio | `29.69%` |
+| Missing payload | `58,368 bytes` |
+| Missing payload requested again | `100%` |
+| PSNR before retransmission | `14.90 dB` |
+| SSIM before retransmission | `0.658` |
+| Exact recovery after retransmission | `Yes` |
+
+These values are from one reproducible smoke test, not a scientific benchmark. The infinite PSNR after exact recovery is expected when the image reconstruction has zero error.
+
+## Research roadmap
+
+- [x] Simulate image chunking and missing-chunk loss
+- [x] Retransmit missing chunks and verify exact reconstruction
+- [x] Add initial PSNR and SSIM measurements
+- [x] Add a test suite for the baseline components
+- [ ] Establish benchmark datasets and repeatable train/validation/test splits
+- [ ] Train and evaluate the U-Net restoration baseline
+- [ ] Implement and compare selective retransmission policies
+- [ ] Evaluate the trade-off between image quality and retransmission bytes
+- [ ] Validate on suitable scientific imagery, including astronomical data where appropriate
+- [ ] Document experiments, limitations, and reproducible results
+
+Checkboxes reflect the current project state and should be updated only when each item is actually verified.
+
+## Project structure
 
 ```text
 AstroRecoverAI/
-├── .github/workflows/tests.yml
-├── configs/default.yaml
-├── data/                         # datasets are not committed
-│   ├── raw/ processed/ interim/
-├── docs/                         # design and experiment records
-├── outputs/                      # generated images/reports; not committed
-├── scripts/run_mvp.py
-├── src/astrorecover/
-│   ├── app/                      # Streamlit UI (later stage)
-│   ├── data/                     # image and FITS loading
-│   ├── degradation/              # repeatable corruption functions
-│   ├── metrics/                  # PSNR, SSIM and byte accounting
-│   ├── models/                   # PyTorch architectures
-│   ├── recovery/                 # retransmission policies
-│   ├── transmission/             # chunking and loss simulation
-│   ├── uncertainty/              # uncertainty interfaces and baselines
-│   └── visualization/
-└── tests/
+├── configs/          # Default experiment configuration
+├── data/             # Dataset locations; large datasets are not committed
+├── docs/             # Architecture, dataset policy, and experiment protocol
+├── outputs/          # Local experiment outputs (not source-controlled)
+├── reports/          # Figures and generated reports
+├── scripts/          # Runnable scripts, including the MVP smoke test
+├── src/astrorecover/ # Project source code
+│   ├── data/         # Image I/O, datasets, and splits
+│   ├── degradation/  # Chunk-loss and image-corruption simulation
+│   ├── metrics/      # Image-quality metrics
+│   ├── models/       # Neural-network model components
+│   ├── recovery/     # Recovery and retransmission policies
+│   ├── training/     # Training code
+│   ├── transmission/ # Chunking and transmission simulation
+│   └── uncertainty/  # Initial uncertainty-related components
+└── tests/            # Unit tests
 ```
 
-## Setup on Arch Linux
+## Setup on Linux
 
-Use a virtual environment rather than installing project dependencies into system Python.
+The commands below use the CPU-only PyTorch wheels, which avoid downloading the NVIDIA CUDA runtime stack. CPU mode is sufficient for smoke tests; deep-learning training will be slower than on a compatible GPU.
 
 ```bash
-sudo pacman -S --needed git python python-pip
-cd ~/Projects
-unzip ~/Downloads/AstroRecoverAI-starter.zip
-cd AstroRecoverAI
+# 1. Create and activate a virtual environment
 python -m venv .venv
 source .venv/bin/activate
+
+# 2. Install CPU-only PyTorch first
 python -m pip install --upgrade pip
-python -m pip install -e '.[dev,ml,ui,astro]'
+python -m pip install torch torchvision \
+  --index-url https://download.pytorch.org/whl/cpu
+
+# 3. Install the remaining project and development dependencies
+python -m pip install -r requirements.txt -r requirements-dev.txt
+
+# 4. Install the project in editable mode
+python -m pip install -e .
 ```
 
-If PyTorch is already working in a separate environment, install this project into that same environment instead of creating a second one. PyTorch installation availability depends on Python and hardware versions; verify using `python -c "import torch; print(torch.__version__, torch.cuda.is_available())"`.
+If PyTorch and Torchvision are already installed in CPU mode, do not reinstall them unless you need to recreate the environment.
 
-## Run the baseline demo
+## Run the baseline
 
 ```bash
 python scripts/run_mvp.py --loss-ratio 0.30 --tile-size 32 --seed 42
 ```
 
-Outputs are written to `outputs/demo/` by default. The demo uses a generated synthetic image so it does not require downloading a dataset.
+The script prints a JSON summary including the number of missing chunks, payload sizes, image-quality metrics, requested chunk IDs, and whether exact recovery was achieved.
 
-Train the starter U-Net after you have placed clean images in separate training and validation directories (do not randomly split crops from the same source image):
-
-```bash
-python -m astrorecover.training.train_unet \
-  --train-dir data/processed/train/clean \
-  --val-dir data/processed/validation/clean \
-  --epochs 20 --patch-size 128
-```
-
-The training script creates synthetic degradations on the fly. It expects those directories to contain **clean reference images only**. This starter training pipeline is intentionally simple and must be validated before reporting research results.
-
-Run unit tests:
+## Run tests
 
 ```bash
-pytest
+python -m pip check
+python -m pytest -q
 ```
-
-Optional Streamlit app:
-
-```bash
-streamlit run src/astrorecover/app/streamlit_app.py
-```
-
-The Streamlit interface is currently a lightweight placeholder. It will become the interactive GUI after the core pipeline is stable.
-
-## Dataset rules
-
-- Do not commit research datasets, large image archives, trained checkpoints, or generated result folders.
-- Download RealBlur from its official source and follow its license/terms.
-- Use Hubble products from MAST for scientific-domain validation; retain original FITS arrays and metadata.
-- Keep source images and derived artifacts clearly separated.
-- Record dataset source/version, split definition, preprocessing, random seed, and degradation parameters.
-- Never split near-identical crops from the same source image across training and test splits.
-
-See [`docs/dataset_policy.md`](docs/dataset_policy.md).
 
 ## Team workflow
 
-- `main` must remain runnable.
-- Create short feature branches; do not all edit the same files on `main`.
-- Open a pull request (PR) for changes, run tests, and request one teammate review.
-- Make small commits with informative messages.
-- Never push `.env` files, API keys, private data, or large datasets.
+1. Create a focused branch for each task instead of committing experiments directly to `main`.
+2. Pull the latest `main` before starting work.
+3. Keep commits small and descriptive.
+4. Open a pull request for changes that affect shared interfaces, metrics, model behavior, or experiment methodology.
+5. Record seeds, configuration, dataset splits, and results so experiments can be repeated.
 
-See [`docs/git_workflow.md`](docs/git_workflow.md) and [`docs/github_setup.md`](docs/github_setup.md) for the exact first-push and teammate workflow.
+Suggested initial ownership areas:
 
-## Project phases
+- **Model and integration:** U-Net, training loop, and end-to-end recovery integration.
+- **Transmission:** chunk-loss simulation, retransmission policy, and payload accounting.
+- **Data and evaluation:** dataset preparation, metrics, experiment records, and documentation.
 
-1. Reproducible chunk-loss simulator and correctness tests.
-2. Synthetic degradations and dataset pipeline.
-3. Train and benchmark a small U-Net baseline.
-4. Evaluate suitable pretrained NAFNet and Restormer models.
-5. Add data-consistency checks and uncertainty calibration.
-6. Implement uncertainty-guided selective retransmission.
-7. Validate on appropriate scientific images and build the final UI.
+Agree on interfaces before two people edit the same module. Git is a collaboration tool, not a telepathic merge-conflict resolver.
 
-See [`docs/experiment_protocol.md`](docs/experiment_protocol.md) and [`docs/architecture.md`](docs/architecture.md).
+## Data and research integrity
 
-## Academic integrity and claims
+- Do not commit private, licensed, or very large datasets unless their license explicitly permits it and the team has agreed to do so.
+- Keep experiment outputs and trained checkpoints out of Git unless a small, intentional artifact is needed for reproducibility.
+- Report baseline results separately from trained-model results.
+- Compare against a clear baseline and disclose failure cases as well as improvements.
+- Do not describe simulated results as validated performance on real telescope or scientific data.
 
-Any numerical improvement must come from a recorded experiment on held-out data. The proposed 60–80% retransmission reduction is a stretch target, not a result or a guarantee. PSNR/SSIM alone do not establish scientific fidelity, and re-degradation consistency alone cannot prove absence of hallucination.
+## Limitations
+
+AstroRecover AI is an early research prototype. The current smoke test demonstrates simulated chunk loss and exact recovery by retransmitting every missing chunk. It does not yet prove selective retransmission savings, scientific fidelity on real datasets, or improved restoration from a trained U-Net.
+
+## License
+
+See [`LICENSE`](LICENSE) for the project's license.
+
+---
+
+<div align="center">
+
+Built for reproducible experimentation in scientific-image recovery.
+
+</div>
