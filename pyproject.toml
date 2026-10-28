@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "astrorecover-ai"
+version = "0.1.0"
+description = "Research scaffold for uncertainty-aware recovery of degraded scientific imagery"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "AstroRecover AI Team"}]
+dependencies = [
+  "numpy>=1.24",
+  "Pillow>=10.0",
+  "PyYAML>=6.0",
+  "matplotlib>=3.7",
+  "scikit-image>=0.21",
+]
+
+[project.optional-dependencies]
+ml = ["torch>=2.1", "torchvision>=0.16"]
+ui = ["streamlit>=1.30"]
+astro = ["astropy>=6.0"]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+all = ["torch>=2.1", "torchvision>=0.16", "streamlit>=1.30", "astropy>=6.0", "pytest>=8.0", "ruff>=0.5"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
