@@ -48,3 +48,5 @@ Thumbs.db
 # Local secrets and logs
 *.log
 wandb/
+data/raw/
+logs/
