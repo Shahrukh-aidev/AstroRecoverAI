@@ -1,0 +1,2 @@
+filename_1,target_1,filename_2,target_2,center_separation_arcmin,overlap_area_arcsec2,fraction_of_smaller_footprint_pct
+hlsp_hags_hst_acs_arp-madore0942-313a_f606w_v1_drz.fits,ARP-MADORE0942-313A,hlsp_hags_hst_acs_arp-madore0942-313b_f606w_v1_drz.fits,ARP-MADORE0942-313B,3.9067608729474617,1838.7560513773792,4.056111411618813

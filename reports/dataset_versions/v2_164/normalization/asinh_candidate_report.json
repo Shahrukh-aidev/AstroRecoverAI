@@ -1,0 +1,1226 @@
+{
+  "purpose": "Exploratory asinh normalization calibration; no final scale selected.",
+  "fit_scope": "Training split only. Validation and test images were not read.",
+  "training_image_count": 115,
+  "training_files": [
+    "hlsp_hags_hst_acs_arp-madore0001-505_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore0012-573_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore0018-485_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore0052-321_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore0144-585_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore0154-441_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore0200-220_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore0218-321_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore0223-403_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore0311-252_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore0311-573_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore0313-545_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore0329-502_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore0333-513_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore0346-222_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore0403-555_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore0405-552_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore0417-391_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore0445-572_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore0454-561_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore0459-340_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore0507-630_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore0515-540_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore0520-390_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore0541-294_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore0558-335_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore0619-271_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore0620-363_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore0630-522_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore0658-590_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore0728-664_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore0942-313a_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore0942-313b_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore1033-365_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore1055-391_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore1125-285_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore1200-251_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore1303-371_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore1307-425_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore1324-294_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore1332-331_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore1342-413_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore1356-332_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore1401-243a_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore1440-241_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore1806-852_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore1847-645_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore1912-860_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore1914-603_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore1931-610_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore1957-471_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore2001-602_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore2019-442_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore2026-424_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore2029-544_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore2031-440_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore2034-521_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore2038-323_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore2040-295_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore2042-382_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore2048-571_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore2055-541_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore2056-392_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore2105-332_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore2105-632_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore2106-374_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore2115-273_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore2126-601_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore2128-430_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore2159-320_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore2210-693_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore2222-275_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore2224-310_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore2230-481_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore2258-595_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore2259-692_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore2303-305_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore2325-473_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore2339-661_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore2350-302_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore2350-410_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp-madore2353-291_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp100_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp101_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp107_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp10_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp110_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp112_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp113_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp121_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp122_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp123_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp126_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp130_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp136_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp141_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp143_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp144_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp150_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp15_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp163_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp164_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp165_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp176_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp180_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp184_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp18_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp197_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp204_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp205_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp245_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp258_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp263_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp267_f606w_v1_drz.fits",
+    "hlsp_hags_hst_acs_arp301_f606w_v1_drz.fits"
+  ],
+  "sampling": {
+    "method": "deterministic per-image spatial grid with seeded row/column offsets",
+    "stride": 16,
+    "seed": 42,
+    "validity_rule": "finite SCI AND finite WHT AND WHT > 0"
+  },
+  "science_unit": "ELECTRONS/S",
+  "raw_training_sample_statistics": {
+    "sample_count": 7553806,
+    "median_electrons_per_s": 0.002858737949281931,
+    "mad_about_median_electrons_per_s": 0.010685907676815987,
+    "robust_pixel_dispersion_mad_electrons_per_s": 0.01584292672164738,
+    "negative_fraction": 0.42375936051309765,
+    "percentiles": {
+      "p0.1": -0.046190142072737216,
+      "p1": -0.030901042558252812,
+      "p5": -0.02020258130505681,
+      "p25": -0.006759445066563785,
+      "p50": 0.002858737832866609,
+      "p75": 0.01523274602368474,
+      "p95": 0.08965852484107018,
+      "p99": 0.37143572866916724,
+      "p99.9": 1.7244497054819865,
+      "p99.99": 13.374833292461197
+    }
+  },
+  "scale_definition": "a_base = 1.4826 * median(abs(sample - median(sample))) on sampled valid TRAIN SCI pixels",
+  "interpretation_warning": "This robust pixel-intensity dispersion describes the sampled image-value distribution. It is NOT an estimate of background noise or detector noise.",
+  "asinh_candidates": {
+    "half_robust_dispersion": {
+      "a_electrons_per_s": 0.00792146336082369,
+      "transformed_percentiles": {
+        "p0.1": -2.46361062169075,
+        "p1": -2.0703991651535034,
+        "p50": 0.35347793996334076,
+        "p99": 4.541060900688173,
+        "p99.9": 6.076239652633932,
+        "p99.99": 8.124700504301252
+      },
+      "negative_fraction": 0.42375936051309765
+    },
+    "robust_dispersion": {
+      "a_electrons_per_s": 0.01584292672164738,
+      "transformed_percentiles": {
+        "p0.1": -1.7913828355073929,
+        "p1": -1.421259766817093,
+        "p50": 0.17947740852832794,
+        "p99": 3.8482544302940385,
+        "p99.9": 5.383108298778799,
+        "p99.99": 7.431553798673811
+      },
+      "negative_fraction": 0.42375936051309765
+    },
+    "twice_robust_dispersion": {
+      "a_electrons_per_s": 0.03168585344329476,
+      "transformed_percentiles": {
+        "p0.1": -1.1710979050397872,
+        "p1": -0.8637506663799286,
+        "p50": 0.09009930863976479,
+        "p99": 3.156466948986055,
+        "p99.9": 4.6900244426729945,
+        "p99.99": 6.738408046720686
+      },
+      "negative_fraction": 0.42375936051309765
+    }
+  },
+  "selected_a": null,
+  "per_image_sampling_summary": [
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore0001-505_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65695,
+      "sample_median_electrons_per_s": 0.0007488986593671143,
+      "sample_negative_fraction": 0.47574396833853416,
+      "sampling_stride": 16,
+      "row_offset": 1,
+      "col_offset": 12
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore0012-573_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65700,
+      "sample_median_electrons_per_s": 0.0012094873236492276,
+      "sample_negative_fraction": 0.46439878234398785,
+      "sampling_stride": 16,
+      "row_offset": 10,
+      "col_offset": 7
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore0018-485_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65681,
+      "sample_median_electrons_per_s": 0.0015128488885238767,
+      "sample_negative_fraction": 0.4571946224935674,
+      "sampling_stride": 16,
+      "row_offset": 6,
+      "col_offset": 13
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore0052-321_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65689,
+      "sample_median_electrons_per_s": 0.0028131736908107996,
+      "sample_negative_fraction": 0.4236173484144986,
+      "sampling_stride": 16,
+      "row_offset": 1,
+      "col_offset": 11
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore0144-585_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65700,
+      "sample_median_electrons_per_s": 0.002594072837382555,
+      "sample_negative_fraction": 0.42167427701674276,
+      "sampling_stride": 16,
+      "row_offset": 3,
+      "col_offset": 1
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore0154-441_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65658,
+      "sample_median_electrons_per_s": 0.0014888226287439466,
+      "sample_negative_fraction": 0.45056200310700906,
+      "sampling_stride": 16,
+      "row_offset": 8,
+      "col_offset": 15
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore0200-220_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65669,
+      "sample_median_electrons_per_s": 0.001769189490005374,
+      "sample_negative_fraction": 0.4445781114376646,
+      "sampling_stride": 16,
+      "row_offset": 11,
+      "col_offset": 12
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore0218-321_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65676,
+      "sample_median_electrons_per_s": 0.0007298572454601526,
+      "sample_negative_fraction": 0.4756075278640599,
+      "sampling_stride": 16,
+      "row_offset": 11,
+      "col_offset": 12
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore0223-403_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65715,
+      "sample_median_electrons_per_s": 0.001586831989698112,
+      "sample_negative_fraction": 0.4474168759035228,
+      "sampling_stride": 16,
+      "row_offset": 8,
+      "col_offset": 2
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore0311-252_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65665,
+      "sample_median_electrons_per_s": -0.0004134822229389101,
+      "sample_negative_fraction": 0.5115662834082083,
+      "sampling_stride": 16,
+      "row_offset": 13,
+      "col_offset": 7
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore0311-573_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65680,
+      "sample_median_electrons_per_s": 0.005127024371176958,
+      "sample_negative_fraction": 0.379415347137637,
+      "sampling_stride": 16,
+      "row_offset": 8,
+      "col_offset": 5
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore0313-545_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65686,
+      "sample_median_electrons_per_s": 0.0019146897830069065,
+      "sample_negative_fraction": 0.44147915842036356,
+      "sampling_stride": 16,
+      "row_offset": 2,
+      "col_offset": 14
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore0329-502_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65662,
+      "sample_median_electrons_per_s": 0.0013992802705615759,
+      "sample_negative_fraction": 0.4627181627120709,
+      "sampling_stride": 16,
+      "row_offset": 12,
+      "col_offset": 10
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore0333-513_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65703,
+      "sample_median_electrons_per_s": 0.0012368671596050262,
+      "sample_negative_fraction": 0.45807649574600856,
+      "sampling_stride": 16,
+      "row_offset": 6,
+      "col_offset": 13
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore0346-222_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65689,
+      "sample_median_electrons_per_s": 0.0015080231241881847,
+      "sample_negative_fraction": 0.45056249904854695,
+      "sampling_stride": 16,
+      "row_offset": 8,
+      "col_offset": 7
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore0403-555_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65691,
+      "sample_median_electrons_per_s": 0.0020909025333821774,
+      "sample_negative_fraction": 0.43110928437685525,
+      "sampling_stride": 16,
+      "row_offset": 7,
+      "col_offset": 3
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore0405-552_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65669,
+      "sample_median_electrons_per_s": 0.002031235955655575,
+      "sample_negative_fraction": 0.4290456684280254,
+      "sampling_stride": 16,
+      "row_offset": 1,
+      "col_offset": 8
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore0417-391_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65694,
+      "sample_median_electrons_per_s": 0.0007078159833326936,
+      "sample_negative_fraction": 0.47613176241361466,
+      "sampling_stride": 16,
+      "row_offset": 14,
+      "col_offset": 1
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore0445-572_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65687,
+      "sample_median_electrons_per_s": 0.003329568076878786,
+      "sample_negative_fraction": 0.39913529313258334,
+      "sampling_stride": 16,
+      "row_offset": 13,
+      "col_offset": 13
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore0454-561_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65693,
+      "sample_median_electrons_per_s": 0.002281809225678444,
+      "sample_negative_fraction": 0.4352975202837441,
+      "sampling_stride": 16,
+      "row_offset": 4,
+      "col_offset": 10
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore0459-340_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65684,
+      "sample_median_electrons_per_s": 0.0010439984034746885,
+      "sample_negative_fraction": 0.46780037756531273,
+      "sampling_stride": 16,
+      "row_offset": 2,
+      "col_offset": 12
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore0507-630_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65692,
+      "sample_median_electrons_per_s": 0.002542054746299982,
+      "sample_negative_fraction": 0.4340558972173172,
+      "sampling_stride": 16,
+      "row_offset": 11,
+      "col_offset": 5
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore0515-540_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65673,
+      "sample_median_electrons_per_s": 0.004211702849715948,
+      "sample_negative_fraction": 0.3781614971144915,
+      "sampling_stride": 16,
+      "row_offset": 1,
+      "col_offset": 15
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore0520-390_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65678,
+      "sample_median_electrons_per_s": 0.0016326287295669317,
+      "sample_negative_fraction": 0.4445933189195773,
+      "sampling_stride": 16,
+      "row_offset": 7,
+      "col_offset": 14
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore0541-294_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65683,
+      "sample_median_electrons_per_s": 0.0025470112450420856,
+      "sample_negative_fraction": 0.4165309136306198,
+      "sampling_stride": 16,
+      "row_offset": 10,
+      "col_offset": 12
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore0558-335_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65682,
+      "sample_median_electrons_per_s": 0.0004897607723250985,
+      "sample_negative_fraction": 0.48474467890746326,
+      "sampling_stride": 16,
+      "row_offset": 12,
+      "col_offset": 3
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore0619-271_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65698,
+      "sample_median_electrons_per_s": 0.08194571733474731,
+      "sample_negative_fraction": 0.011507199610338215,
+      "sampling_stride": 16,
+      "row_offset": 5,
+      "col_offset": 7
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore0620-363_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65683,
+      "sample_median_electrons_per_s": 0.00249231094494462,
+      "sample_negative_fraction": 0.42659440037757107,
+      "sampling_stride": 16,
+      "row_offset": 7,
+      "col_offset": 0
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore0630-522_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65699,
+      "sample_median_electrons_per_s": 0.0024214519653469324,
+      "sample_negative_fraction": 0.4228222651790743,
+      "sampling_stride": 16,
+      "row_offset": 8,
+      "col_offset": 2
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore0658-590_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65670,
+      "sample_median_electrons_per_s": 0.002229361329227686,
+      "sample_negative_fraction": 0.43302878026496117,
+      "sampling_stride": 16,
+      "row_offset": 11,
+      "col_offset": 10
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore0728-664_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65682,
+      "sample_median_electrons_per_s": 0.0032583465799689293,
+      "sample_negative_fraction": 0.4093054413690204,
+      "sampling_stride": 16,
+      "row_offset": 14,
+      "col_offset": 11
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore0942-313a_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65677,
+      "sample_median_electrons_per_s": 0.003125258255749941,
+      "sample_negative_fraction": 0.4193401038415275,
+      "sampling_stride": 16,
+      "row_offset": 5,
+      "col_offset": 15
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore0942-313b_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65682,
+      "sample_median_electrons_per_s": 0.0038229799829423428,
+      "sample_negative_fraction": 0.39063974909412014,
+      "sampling_stride": 16,
+      "row_offset": 6,
+      "col_offset": 5
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore1033-365_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65684,
+      "sample_median_electrons_per_s": 2.59698172158096e-05,
+      "sample_negative_fraction": 0.4995280433591133,
+      "sampling_stride": 16,
+      "row_offset": 14,
+      "col_offset": 5
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore1055-391_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65669,
+      "sample_median_electrons_per_s": 0.0015681978547945619,
+      "sample_negative_fraction": 0.46212063530737485,
+      "sampling_stride": 16,
+      "row_offset": 1,
+      "col_offset": 7
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore1125-285_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65692,
+      "sample_median_electrons_per_s": 0.0014813807792961597,
+      "sample_negative_fraction": 0.45175972721183705,
+      "sampling_stride": 16,
+      "row_offset": 12,
+      "col_offset": 3
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore1200-251_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65691,
+      "sample_median_electrons_per_s": 0.0009493363322690129,
+      "sample_negative_fraction": 0.4693945898220456,
+      "sampling_stride": 16,
+      "row_offset": 7,
+      "col_offset": 2
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore1303-371_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65664,
+      "sample_median_electrons_per_s": 0.0015111539978533983,
+      "sample_negative_fraction": 0.46465338693957114,
+      "sampling_stride": 16,
+      "row_offset": 10,
+      "col_offset": 7
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore1307-425_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65696,
+      "sample_median_electrons_per_s": 0.001090324716642499,
+      "sample_negative_fraction": 0.4723270823185582,
+      "sampling_stride": 16,
+      "row_offset": 5,
+      "col_offset": 3
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore1324-294_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65694,
+      "sample_median_electrons_per_s": 0.0018444971647113562,
+      "sample_negative_fraction": 0.44241483240478585,
+      "sampling_stride": 16,
+      "row_offset": 9,
+      "col_offset": 10
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore1332-331_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65674,
+      "sample_median_electrons_per_s": 0.0027609802782535553,
+      "sample_negative_fraction": 0.4203946767366081,
+      "sampling_stride": 16,
+      "row_offset": 15,
+      "col_offset": 6
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore1342-413_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65700,
+      "sample_median_electrons_per_s": 0.0028437748551368713,
+      "sample_negative_fraction": 0.4369558599695586,
+      "sampling_stride": 16,
+      "row_offset": 2,
+      "col_offset": 13
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore1356-332_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65692,
+      "sample_median_electrons_per_s": 0.0016162088140845299,
+      "sample_negative_fraction": 0.45052670035925224,
+      "sampling_stride": 16,
+      "row_offset": 10,
+      "col_offset": 11
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore1401-243a_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65699,
+      "sample_median_electrons_per_s": 0.0009020562283694744,
+      "sample_negative_fraction": 0.4776785034779829,
+      "sampling_stride": 16,
+      "row_offset": 1,
+      "col_offset": 4
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore1440-241_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65664,
+      "sample_median_electrons_per_s": 0.009407245554029942,
+      "sample_negative_fraction": 0.3263888888888889,
+      "sampling_stride": 16,
+      "row_offset": 12,
+      "col_offset": 13
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore1806-852_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65667,
+      "sample_median_electrons_per_s": 0.0033330335281789303,
+      "sample_negative_fraction": 0.44978451886031035,
+      "sampling_stride": 16,
+      "row_offset": 6,
+      "col_offset": 12
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore1847-645_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65666,
+      "sample_median_electrons_per_s": 0.00702265091240406,
+      "sample_negative_fraction": 0.34242987238449124,
+      "sampling_stride": 16,
+      "row_offset": 13,
+      "col_offset": 6
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore1912-860_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65679,
+      "sample_median_electrons_per_s": 0.00400162348523736,
+      "sample_negative_fraction": 0.3974938717093744,
+      "sampling_stride": 16,
+      "row_offset": 14,
+      "col_offset": 4
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore1914-603_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65691,
+      "sample_median_electrons_per_s": 0.037360239773988724,
+      "sample_negative_fraction": 0.12876954225084106,
+      "sampling_stride": 16,
+      "row_offset": 3,
+      "col_offset": 10
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore1931-610_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65680,
+      "sample_median_electrons_per_s": 0.004615616984665394,
+      "sample_negative_fraction": 0.3762332521315469,
+      "sampling_stride": 16,
+      "row_offset": 10,
+      "col_offset": 2
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore1957-471_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65687,
+      "sample_median_electrons_per_s": 0.0016985785914584994,
+      "sample_negative_fraction": 0.45147441655122017,
+      "sampling_stride": 16,
+      "row_offset": 13,
+      "col_offset": 3
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore2001-602_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65686,
+      "sample_median_electrons_per_s": 0.003364137839525938,
+      "sample_negative_fraction": 0.4213683281064458,
+      "sampling_stride": 16,
+      "row_offset": 12,
+      "col_offset": 0
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore2019-442_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65689,
+      "sample_median_electrons_per_s": 0.0018503762548789382,
+      "sample_negative_fraction": 0.44450364596812253,
+      "sampling_stride": 16,
+      "row_offset": 12,
+      "col_offset": 12
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore2026-424_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65671,
+      "sample_median_electrons_per_s": 0.001831944682635367,
+      "sample_negative_fraction": 0.444899575154939,
+      "sampling_stride": 16,
+      "row_offset": 12,
+      "col_offset": 10
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore2029-544_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65689,
+      "sample_median_electrons_per_s": 0.001096242223866284,
+      "sample_negative_fraction": 0.4678256633530728,
+      "sampling_stride": 16,
+      "row_offset": 7,
+      "col_offset": 11
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore2031-440_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65690,
+      "sample_median_electrons_per_s": 0.0018410277552902699,
+      "sample_negative_fraction": 0.4470847922058152,
+      "sampling_stride": 16,
+      "row_offset": 4,
+      "col_offset": 12
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore2034-521_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65680,
+      "sample_median_electrons_per_s": 0.0036363371182233095,
+      "sample_negative_fraction": 0.4203105968331303,
+      "sampling_stride": 16,
+      "row_offset": 8,
+      "col_offset": 7
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore2038-323_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65678,
+      "sample_median_electrons_per_s": 0.002787589095532894,
+      "sample_negative_fraction": 0.42435823258929933,
+      "sampling_stride": 16,
+      "row_offset": 8,
+      "col_offset": 9
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore2040-295_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65686,
+      "sample_median_electrons_per_s": 0.0023360983468592167,
+      "sample_negative_fraction": 0.44533081630788907,
+      "sampling_stride": 16,
+      "row_offset": 0,
+      "col_offset": 2
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore2042-382_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65683,
+      "sample_median_electrons_per_s": 0.0021752873435616493,
+      "sample_negative_fraction": 0.4344046404701369,
+      "sampling_stride": 16,
+      "row_offset": 3,
+      "col_offset": 1
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore2048-571_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65686,
+      "sample_median_electrons_per_s": 0.004122055135667324,
+      "sample_negative_fraction": 0.4134518771123223,
+      "sampling_stride": 16,
+      "row_offset": 7,
+      "col_offset": 10
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore2055-541_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65688,
+      "sample_median_electrons_per_s": 0.001319891307502985,
+      "sample_negative_fraction": 0.4628090366581415,
+      "sampling_stride": 16,
+      "row_offset": 10,
+      "col_offset": 7
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore2056-392_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65687,
+      "sample_median_electrons_per_s": 0.0013496000319719315,
+      "sample_negative_fraction": 0.4575791252454824,
+      "sampling_stride": 16,
+      "row_offset": 13,
+      "col_offset": 9
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore2105-332_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65688,
+      "sample_median_electrons_per_s": 0.0022003070916980505,
+      "sample_negative_fraction": 0.448727317013762,
+      "sampling_stride": 16,
+      "row_offset": 1,
+      "col_offset": 12
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore2105-632_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65670,
+      "sample_median_electrons_per_s": 0.0049271490424871445,
+      "sample_negative_fraction": 0.36252474493680525,
+      "sampling_stride": 16,
+      "row_offset": 9,
+      "col_offset": 10
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore2106-374_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65694,
+      "sample_median_electrons_per_s": 0.0025105373933911324,
+      "sample_negative_fraction": 0.4262033062380126,
+      "sampling_stride": 16,
+      "row_offset": 9,
+      "col_offset": 8
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore2115-273_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65705,
+      "sample_median_electrons_per_s": 0.0032646306790411472,
+      "sample_negative_fraction": 0.40552469370671945,
+      "sampling_stride": 16,
+      "row_offset": 1,
+      "col_offset": 8
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore2126-601_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65691,
+      "sample_median_electrons_per_s": 0.002026449656113982,
+      "sample_negative_fraction": 0.4389946872478726,
+      "sampling_stride": 16,
+      "row_offset": 12,
+      "col_offset": 4
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore2128-430_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65688,
+      "sample_median_electrons_per_s": 0.004339584149420261,
+      "sample_negative_fraction": 0.40203690171720863,
+      "sampling_stride": 16,
+      "row_offset": 9,
+      "col_offset": 0
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore2159-320_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65689,
+      "sample_median_electrons_per_s": 0.005372195970267057,
+      "sample_negative_fraction": 0.3776735830961044,
+      "sampling_stride": 16,
+      "row_offset": 5,
+      "col_offset": 6
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore2210-693_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65691,
+      "sample_median_electrons_per_s": 0.0017004812834784389,
+      "sample_negative_fraction": 0.44176523420255437,
+      "sampling_stride": 16,
+      "row_offset": 15,
+      "col_offset": 3
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore2222-275_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65691,
+      "sample_median_electrons_per_s": 0.0007221726700663567,
+      "sample_negative_fraction": 0.48192294225997473,
+      "sampling_stride": 16,
+      "row_offset": 4,
+      "col_offset": 6
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore2224-310_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65698,
+      "sample_median_electrons_per_s": 0.0018543337937444448,
+      "sample_negative_fraction": 0.44135285701239,
+      "sampling_stride": 16,
+      "row_offset": 15,
+      "col_offset": 13
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore2230-481_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65688,
+      "sample_median_electrons_per_s": 0.0027776865754276514,
+      "sample_negative_fraction": 0.4283278528802825,
+      "sampling_stride": 16,
+      "row_offset": 0,
+      "col_offset": 3
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore2258-595_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65670,
+      "sample_median_electrons_per_s": 0.0015411495696753263,
+      "sample_negative_fraction": 0.4467641236485458,
+      "sampling_stride": 16,
+      "row_offset": 13,
+      "col_offset": 0
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore2259-692_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65704,
+      "sample_median_electrons_per_s": 0.0010442961938679218,
+      "sample_negative_fraction": 0.4691342992816267,
+      "sampling_stride": 16,
+      "row_offset": 13,
+      "col_offset": 4
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore2303-305_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65678,
+      "sample_median_electrons_per_s": 0.0025473684072494507,
+      "sample_negative_fraction": 0.4258655866500198,
+      "sampling_stride": 16,
+      "row_offset": 14,
+      "col_offset": 4
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore2325-473_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65693,
+      "sample_median_electrons_per_s": 0.001731047173961997,
+      "sample_negative_fraction": 0.4507329548049259,
+      "sampling_stride": 16,
+      "row_offset": 6,
+      "col_offset": 10
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore2339-661_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65678,
+      "sample_median_electrons_per_s": 0.001464114524424076,
+      "sample_negative_fraction": 0.45739821553640486,
+      "sampling_stride": 16,
+      "row_offset": 2,
+      "col_offset": 8
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore2350-302_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65678,
+      "sample_median_electrons_per_s": 0.001589697552844882,
+      "sample_negative_fraction": 0.45092725113432197,
+      "sampling_stride": 16,
+      "row_offset": 8,
+      "col_offset": 12
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore2350-410_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65702,
+      "sample_median_electrons_per_s": 0.0019680014811456203,
+      "sample_negative_fraction": 0.43843414203525005,
+      "sampling_stride": 16,
+      "row_offset": 15,
+      "col_offset": 10
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp-madore2353-291_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65723,
+      "sample_median_electrons_per_s": 0.0029367851093411446,
+      "sample_negative_fraction": 0.41084551831170213,
+      "sampling_stride": 16,
+      "row_offset": 6,
+      "col_offset": 6
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp100_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65685,
+      "sample_median_electrons_per_s": 0.0014663792680948973,
+      "sample_negative_fraction": 0.4707162974803989,
+      "sampling_stride": 16,
+      "row_offset": 6,
+      "col_offset": 13
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp101_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65701,
+      "sample_median_electrons_per_s": 0.0016511454014107585,
+      "sample_negative_fraction": 0.44774052145325033,
+      "sampling_stride": 16,
+      "row_offset": 5,
+      "col_offset": 2
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp107_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65693,
+      "sample_median_electrons_per_s": 0.002291919896379113,
+      "sample_negative_fraction": 0.442726013426088,
+      "sampling_stride": 16,
+      "row_offset": 5,
+      "col_offset": 0
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp10_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65708,
+      "sample_median_electrons_per_s": 0.0029788953252136707,
+      "sample_negative_fraction": 0.4306781518232179,
+      "sampling_stride": 16,
+      "row_offset": 1,
+      "col_offset": 1
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp110_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65678,
+      "sample_median_electrons_per_s": 0.0017546596936881542,
+      "sample_negative_fraction": 0.45217576661895914,
+      "sampling_stride": 16,
+      "row_offset": 12,
+      "col_offset": 11
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp112_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65668,
+      "sample_median_electrons_per_s": 0.0005152611993253231,
+      "sample_negative_fraction": 0.4853200950234513,
+      "sampling_stride": 16,
+      "row_offset": 11,
+      "col_offset": 7
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp113_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65684,
+      "sample_median_electrons_per_s": 0.005811330862343311,
+      "sample_negative_fraction": 0.4064916874733573,
+      "sampling_stride": 16,
+      "row_offset": 11,
+      "col_offset": 2
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp121_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65669,
+      "sample_median_electrons_per_s": 0.0006257526110857725,
+      "sample_negative_fraction": 0.4848863238362089,
+      "sampling_stride": 16,
+      "row_offset": 14,
+      "col_offset": 8
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp122_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65690,
+      "sample_median_electrons_per_s": 0.00020425851107575,
+      "sample_negative_fraction": 0.495143857512559,
+      "sampling_stride": 16,
+      "row_offset": 15,
+      "col_offset": 2
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp123_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65699,
+      "sample_median_electrons_per_s": 0.0019319590646773577,
+      "sample_negative_fraction": 0.4590480829236366,
+      "sampling_stride": 16,
+      "row_offset": 7,
+      "col_offset": 11
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp126_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65681,
+      "sample_median_electrons_per_s": 0.0032654546666890383,
+      "sample_negative_fraction": 0.42660739026506905,
+      "sampling_stride": 16,
+      "row_offset": 7,
+      "col_offset": 7
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp130_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65703,
+      "sample_median_electrons_per_s": 0.003413495607674122,
+      "sample_negative_fraction": 0.4158866414014581,
+      "sampling_stride": 16,
+      "row_offset": 2,
+      "col_offset": 6
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp136_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65701,
+      "sample_median_electrons_per_s": 0.005602732300758362,
+      "sample_negative_fraction": 0.34349553279249934,
+      "sampling_stride": 16,
+      "row_offset": 3,
+      "col_offset": 4
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp141_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65669,
+      "sample_median_electrons_per_s": 0.00366173405200243,
+      "sample_negative_fraction": 0.4095692031247621,
+      "sampling_stride": 16,
+      "row_offset": 10,
+      "col_offset": 10
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp143_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65695,
+      "sample_median_electrons_per_s": 0.0028115117456763983,
+      "sample_negative_fraction": 0.4473704239287617,
+      "sampling_stride": 16,
+      "row_offset": 9,
+      "col_offset": 5
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp144_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65691,
+      "sample_median_electrons_per_s": 0.00250747287645936,
+      "sample_negative_fraction": 0.42899331719718076,
+      "sampling_stride": 16,
+      "row_offset": 15,
+      "col_offset": 1
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp150_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65679,
+      "sample_median_electrons_per_s": 0.0021952020470052958,
+      "sample_negative_fraction": 0.4340656830950532,
+      "sampling_stride": 16,
+      "row_offset": 5,
+      "col_offset": 1
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp15_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65688,
+      "sample_median_electrons_per_s": 0.002481454983353615,
+      "sample_negative_fraction": 0.43210327609304594,
+      "sampling_stride": 16,
+      "row_offset": 5,
+      "col_offset": 15
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp163_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65673,
+      "sample_median_electrons_per_s": 0.003274398623034358,
+      "sample_negative_fraction": 0.40250940264644525,
+      "sampling_stride": 16,
+      "row_offset": 5,
+      "col_offset": 14
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp164_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65662,
+      "sample_median_electrons_per_s": 0.0028733620420098305,
+      "sample_negative_fraction": 0.4258627516676312,
+      "sampling_stride": 16,
+      "row_offset": 7,
+      "col_offset": 11
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp165_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65700,
+      "sample_median_electrons_per_s": 0.007626466918736696,
+      "sample_negative_fraction": 0.3745814307458143,
+      "sampling_stride": 16,
+      "row_offset": 7,
+      "col_offset": 4
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp176_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65687,
+      "sample_median_electrons_per_s": 0.005960800219327211,
+      "sample_negative_fraction": 0.39400490203541033,
+      "sampling_stride": 16,
+      "row_offset": 12,
+      "col_offset": 15
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp180_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65674,
+      "sample_median_electrons_per_s": 0.0012552996631711721,
+      "sample_negative_fraction": 0.4665164296372994,
+      "sampling_stride": 16,
+      "row_offset": 4,
+      "col_offset": 12
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp184_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65681,
+      "sample_median_electrons_per_s": 0.04090595245361328,
+      "sample_negative_fraction": 0.11170658181209178,
+      "sampling_stride": 16,
+      "row_offset": 4,
+      "col_offset": 11
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp18_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65678,
+      "sample_median_electrons_per_s": 0.03166778385639191,
+      "sample_negative_fraction": 0.1879472578336734,
+      "sampling_stride": 16,
+      "row_offset": 12,
+      "col_offset": 7
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp197_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65696,
+      "sample_median_electrons_per_s": 0.0013048944529145956,
+      "sample_negative_fraction": 0.4601041159279104,
+      "sampling_stride": 16,
+      "row_offset": 11,
+      "col_offset": 4
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp204_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65681,
+      "sample_median_electrons_per_s": 0.0005407388671301305,
+      "sample_negative_fraction": 0.4819201900092873,
+      "sampling_stride": 16,
+      "row_offset": 1,
+      "col_offset": 1
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp205_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65672,
+      "sample_median_electrons_per_s": 0.0007078166236169636,
+      "sample_negative_fraction": 0.4811639663783652,
+      "sampling_stride": 16,
+      "row_offset": 7,
+      "col_offset": 14
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp245_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65681,
+      "sample_median_electrons_per_s": 0.001552861649543047,
+      "sample_negative_fraction": 0.4695878564577275,
+      "sampling_stride": 16,
+      "row_offset": 2,
+      "col_offset": 7
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp258_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65673,
+      "sample_median_electrons_per_s": 0.0021611161064356565,
+      "sample_negative_fraction": 0.4410336058958781,
+      "sampling_stride": 16,
+      "row_offset": 11,
+      "col_offset": 3
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp263_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65677,
+      "sample_median_electrons_per_s": 0.027178144082427025,
+      "sample_negative_fraction": 0.14271358314173913,
+      "sampling_stride": 16,
+      "row_offset": 11,
+      "col_offset": 4
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp267_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65700,
+      "sample_median_electrons_per_s": 0.0012586413649842143,
+      "sample_negative_fraction": 0.4612937595129376,
+      "sampling_stride": 16,
+      "row_offset": 12,
+      "col_offset": 9
+    },
+    {
+      "filename": "hlsp_hags_hst_acs_arp301_f606w_v1_drz.fits",
+      "sampled_valid_pixels": 65683,
+      "sample_median_electrons_per_s": 0.0024595558643341064,
+      "sample_negative_fraction": 0.4344959883074768,
+      "sampling_stride": 16,
+      "row_offset": 8,
+      "col_offset": 2
+    }
+  ]
+}

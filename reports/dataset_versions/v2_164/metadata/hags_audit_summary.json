@@ -1,0 +1,11 @@
+{
+  "inventory_images": 216,
+  "missing": 51,
+  "partial": 1,
+  "oversized": 0,
+  "fits_error": 0,
+  "valid": 164,
+  "audit_csv": "data/processed/HAGS/hags_full_audit.csv",
+  "usable_manifest_csv": "data/processed/HAGS/hags_usable_manifest.csv",
+  "note": "VALID means exact inventory size, expected extensions, matching image shapes, and successful block-wise SCI/WHT reads. It is not a checksum-based provenance guarantee."
+}

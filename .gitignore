@@ -50,3 +50,7 @@ Thumbs.db
 wandb/
 data/raw/
 logs/
+
+# Local HAGS pipeline installation bundle
+/AstroRecoverAI_HAGS_v2_pipeline.zip
+/astrorecover_hags_bundle/

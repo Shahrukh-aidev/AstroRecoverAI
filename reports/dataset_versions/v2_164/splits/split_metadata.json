@@ -1,0 +1,23 @@
+{
+  "seed": 42,
+  "proportions": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "valid_image_count": 164,
+  "independent_group_count": 163,
+  "group_counts": {
+    "train": 114,
+    "val": 24,
+    "test": 25
+  },
+  "image_counts": {
+    "train": 115,
+    "val": 24,
+    "test": 25
+  },
+  "grouping_rule": "Merge terminal A/B target variants only when both exact variants exist; all other targets remain separate.",
+  "special_group_note": "ARP-MADORE0942-313A and ARP-MADORE0942-313B are assigned together based on shared parent designation and inspected overlapping WCS footprints.",
+  "manifest": "data/processed/HAGS/hags_usable_manifest.csv"
+}

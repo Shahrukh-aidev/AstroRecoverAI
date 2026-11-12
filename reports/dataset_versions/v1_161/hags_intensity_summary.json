@@ -1,0 +1,129 @@
+{
+  "description": "Descriptive HAGS SCI/WHT analysis using deterministic spatial samples.",
+  "valid_image_count": 161,
+  "sample_stride": 16,
+  "block_rows": 256,
+  "mad_note": "robust_pixel_dispersion_mad is a dispersion of sampled image intensities, not an estimate of background noise.",
+  "split_counts": {
+    "train": {
+      "image_count": 113,
+      "group_count": 112,
+      "median_valid_weight_fraction_per_image": 0.9268492780778133,
+      "min_valid_weight_fraction_per_image": 0.9264172820456299,
+      "max_valid_weight_fraction_per_image": 0.9270394824948404,
+      "pooled_sci_sample_statistics": {
+        "sample_count": 7422137,
+        "p0p1": -0.046236334323883056,
+        "p1": -0.031023234575986863,
+        "p5": -0.02032119035720825,
+        "p25": -0.006850623991340399,
+        "p50": 0.002752577420324087,
+        "p75": 0.014941300265491009,
+        "p95": 0.0860951766371727,
+        "p99": 0.36764435172080834,
+        "p99p9": 1.780752458572403,
+        "negative_fraction": 0.42648835503844784,
+        "exact_zero_fraction": 0.0,
+        "robust_pixel_dispersion_mad": 0.01574408781006932
+      },
+      "pooled_wht_sample_statistics": {
+        "sample_count": 7422137,
+        "p0p1": 66.16460821533204,
+        "p1": 284.3207666015625,
+        "p5": 401.1299072265625,
+        "p25": 674.7653198242188,
+        "p50": 772.179443359375,
+        "p75": 806.6715087890625,
+        "p95": 847.5026245117188,
+        "p99": 870.7987841796875,
+        "p99p9": 885.5055156250007,
+        "negative_fraction": 0.0,
+        "exact_zero_fraction": 0.0,
+        "robust_pixel_dispersion_mad": 65.03921151123046
+      }
+    },
+    "val": {
+      "image_count": 24,
+      "group_count": 24,
+      "median_valid_weight_fraction_per_image": 0.9268435572310239,
+      "min_valid_weight_fraction_per_image": 0.9266812003293964,
+      "max_valid_weight_fraction_per_image": 0.9269938870116913,
+      "pooled_sci_sample_statistics": {
+        "sample_count": 1576414,
+        "p0p1": -0.04532699979096651,
+        "p1": -0.03041620595380664,
+        "p5": -0.01994857471436262,
+        "p25": -0.006911378703080118,
+        "p50": 0.0022481015184894204,
+        "p75": 0.013360070064663887,
+        "p95": 0.062248983234166985,
+        "p99": 0.2509956252574918,
+        "p99p9": 1.158055864453325,
+        "negative_fraction": 0.4365166764568191,
+        "exact_zero_fraction": 0.0,
+        "robust_pixel_dispersion_mad": 0.014770975631475447
+      },
+      "pooled_wht_sample_statistics": {
+        "sample_count": 1576414,
+        "p0p1": 66.59214842224121,
+        "p1": 288.0052154541016,
+        "p5": 401.5110626220703,
+        "p25": 678.2659759521484,
+        "p50": 772.8754272460938,
+        "p75": 807.0357360839844,
+        "p95": 847.7440002441406,
+        "p99": 871.0100311279297,
+        "p99p9": 885.5501204833985,
+        "negative_fraction": 0.0,
+        "exact_zero_fraction": 0.0,
+        "robust_pixel_dispersion_mad": 63.53715600585937
+      }
+    },
+    "test": {
+      "image_count": 24,
+      "group_count": 24,
+      "median_valid_weight_fraction_per_image": 0.9268613436121419,
+      "min_valid_weight_fraction_per_image": 0.9266497075797748,
+      "max_valid_weight_fraction_per_image": 0.9270519849417452,
+      "pooled_sci_sample_statistics": {
+        "sample_count": 1576381,
+        "p0p1": -0.0461858881264925,
+        "p1": -0.030954565107822418,
+        "p5": -0.02018500305712223,
+        "p25": -0.006829440128058195,
+        "p50": 0.0026088478043675423,
+        "p75": 0.014459148049354553,
+        "p95": 0.068597212433815,
+        "p99": 0.26503201127052284,
+        "p99p9": 1.3207267165184104,
+        "negative_fraction": 0.4287808594495874,
+        "exact_zero_fraction": 6.343644080967736e-07,
+        "robust_pixel_dispersion_mad": 0.015419283059053122
+      },
+      "pooled_wht_sample_statistics": {
+        "sample_count": 1576381,
+        "p0p1": 63.657336654663084,
+        "p1": 260.82361450195316,
+        "p5": 398.7869873046875,
+        "p25": 645.093505859375,
+        "p50": 769.3555908203125,
+        "p75": 805.4743041992188,
+        "p95": 846.9540405273438,
+        "p99": 870.5022094726562,
+        "p99p9": 885.4549255371098,
+        "negative_fraction": 0.0,
+        "exact_zero_fraction": 0.0,
+        "robust_pixel_dispersion_mad": 71.56250672607422
+      }
+    }
+  },
+  "filter1_values": {
+    "F606W": 161
+  },
+  "filter2_values": {
+    "CLEAR2L": 161
+  },
+  "bunit_values": {
+    "ELECTRONS/S": 161
+  }
+}
