@@ -54,3 +54,7 @@ logs/
 # Local HAGS pipeline installation bundle
 /AstroRecoverAI_HAGS_v2_pipeline.zip
 /astrorecover_hags_bundle/
+
+# Local generated HAGS diagnostics
+/reports/normalization/
+/reports/previews/
