@@ -12,9 +12,11 @@ import csv
 import hashlib
 import importlib.metadata
 import json
+import os
 import platform
 import random
 import subprocess
+import time
 
 from pathlib import Path
 from typing import Any
@@ -428,6 +430,156 @@ def _collect_reproducibility_metadata(
 
 
 # ============================================================
+# 3B. SAFE CHECKPOINTING AND RESUME SUPPORT
+# ============================================================
+
+def _training_artifact_paths(best_checkpoint_path: Path) -> tuple[Path, Path]:
+    """Derive latest-checkpoint and CSV-history paths from the best checkpoint."""
+
+    stem = best_checkpoint_path.stem
+    base_stem = stem[:-5] if stem.endswith("_best") else stem
+    latest_path = best_checkpoint_path.with_name(
+        f"{base_stem}_last{best_checkpoint_path.suffix or '.pt'}"
+    )
+    history_stem = (
+        base_stem[:-5] if base_stem.endswith("_unet") else base_stem
+    )
+    history_path = best_checkpoint_path.with_name(
+        f"{history_stem}_training_history.csv"
+    )
+    return latest_path, history_path
+
+
+def _atomic_torch_save(payload: dict[str, Any], path: Path) -> None:
+    """Write a checkpoint to a temporary file, then atomically replace the target."""
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary_path = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    try:
+        with temporary_path.open("wb") as stream:
+            torch.save(payload, stream)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary_path, path)
+    finally:
+        if temporary_path.exists():
+            temporary_path.unlink()
+
+
+def _write_training_history(path: Path, history: list[dict[str, Any]]) -> None:
+    """Atomically rewrite the CSV from the checkpoint-authoritative history."""
+
+    fieldnames = [
+        "epoch",
+        "train_missing_l1",
+        "validation_missing_l1",
+        "epoch_seconds",
+    ]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary_path = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    try:
+        with temporary_path.open("w", newline="", encoding="utf-8") as stream:
+            writer = csv.DictWriter(stream, fieldnames=fieldnames)
+            writer.writeheader()
+            writer.writerows(history)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary_path, path)
+    finally:
+        if temporary_path.exists():
+            temporary_path.unlink()
+
+
+def _capture_rng_state() -> dict[str, Any]:
+    """Capture Python, NumPy, Torch CPU and (when present) CUDA RNG states."""
+
+    numpy_state = np.random.get_state()
+    return {
+        "python": random.getstate(),
+        "numpy": {
+            "algorithm": str(numpy_state[0]),
+            # Store as a Torch tensor so weights_only checkpoint loading is safe.
+            "keys": torch.from_numpy(numpy_state[1].astype(np.int64, copy=True)),
+            "position": int(numpy_state[2]),
+            "has_gauss": int(numpy_state[3]),
+            "cached_gaussian": float(numpy_state[4]),
+        },
+        "torch_cpu": torch.get_rng_state(),
+        "torch_cuda": (
+            [state.cpu() for state in torch.cuda.get_rng_state_all()]
+            if torch.cuda.is_available()
+            else []
+        ),
+    }
+
+
+def _restore_rng_state(state: dict[str, Any]) -> None:
+    """Restore the RNG states captured at the end of a completed epoch."""
+
+    random.setstate(state["python"])
+
+    numpy_state = state["numpy"]
+    numpy_keys = numpy_state["keys"].cpu().numpy().astype(np.uint32, copy=True)
+    np.random.set_state((
+        str(numpy_state["algorithm"]),
+        numpy_keys,
+        int(numpy_state["position"]),
+        int(numpy_state["has_gauss"]),
+        float(numpy_state["cached_gaussian"]),
+    ))
+
+    torch.set_rng_state(state["torch_cpu"].cpu())
+
+    cuda_states = state.get("torch_cuda", [])
+    if cuda_states:
+        if not torch.cuda.is_available():
+            raise RuntimeError(
+                "Checkpoint contains CUDA RNG state, but CUDA is unavailable. "
+                "Resume on the same type of compute device used for training."
+            )
+        if len(cuda_states) != torch.cuda.device_count():
+            raise RuntimeError(
+                "CUDA device count differs from the checkpoint: "
+                f"saved={len(cuda_states)}, current={torch.cuda.device_count()}"
+            )
+        torch.cuda.set_rng_state_all([value.cpu() for value in cuda_states])
+
+
+def _build_resume_identity(
+    config_path: Path,
+    reproducibility: dict[str, Any],
+) -> dict[str, Any]:
+    """Fingerprint the configuration, data splits and core training source files."""
+
+    dataset = reproducibility.get("dataset", {})
+    splits = dataset.get("splits", {})
+    validity_metadata = dataset.get("validity_metadata", {})
+
+    source_paths = {
+        "trainer": Path(__file__).resolve(),
+        "dataset_loader": PROJECT_ROOT / "src/astrorecover/data/hags_dataset.py",
+        "model": PROJECT_ROOT / "src/astrorecover/models/unet.py",
+    }
+
+    return {
+        "config_sha256": _sha256_file(config_path),
+        "git_commit": reproducibility.get("git", {}).get("commit"),
+        "trainer_sha256": _sha256_file(source_paths["trainer"]),
+        "dataset_loader_sha256": _sha256_file(source_paths["dataset_loader"]),
+        "model_sha256": _sha256_file(source_paths["model"]),
+        "dataset_version": dataset.get("dataset_version"),
+        "manifest_sha256": dataset.get("manifest_sha256"),
+        "split_sha256": {
+            name: metadata.get("sha256")
+            for name, metadata in sorted(splits.items())
+        },
+        "validity_metadata_manifest_sha256": validity_metadata.get(
+            "manifest_sha256"
+        ),
+    }
+
+
+# ============================================================
 # 4. TRAINING AND VALIDATION EPOCH
 # ============================================================
 
@@ -595,6 +747,7 @@ def train(
     config_path: Path,
     *,
     cpu: bool = False,
+    resume: bool = False,
 ) -> Path:
     """Train the HAGS U-Net baseline and save its best checkpoint."""
 
@@ -824,17 +977,161 @@ def train(
     print("=" * 65)
 
     # --------------------------------------------------------
-    # Best-checkpoint tracking
+    # Checkpoint, resume and history destinations
     # --------------------------------------------------------
+
+    latest_checkpoint_path, history_path = _training_artifact_paths(output_path)
+    resume_identity = _build_resume_identity(config_path, reproducibility)
+    train_generator = loaders["train"].generator
+
+    if train_generator is None:
+        raise RuntimeError(
+            "The training DataLoader must expose its dedicated random generator "
+            "for reproducible resume support."
+        )
 
     best_val = float("inf")
     best_epoch = 0
+    start_epoch = 1
+    history: list[dict[str, Any]] = []
+
+    if resume:
+        if not latest_checkpoint_path.is_file():
+            raise FileNotFoundError(
+                "Cannot resume because the latest checkpoint does not exist: "
+                f"{latest_checkpoint_path}"
+            )
+
+        try:
+            saved = torch.load(
+                latest_checkpoint_path,
+                map_location="cpu",
+                weights_only=True,
+            )
+        except TypeError:  # Compatibility with older PyTorch releases.
+            saved = torch.load(latest_checkpoint_path, map_location="cpu")
+
+        if saved.get("checkpoint_schema_version") != 1:
+            raise ValueError(
+                "Unsupported or missing checkpoint schema version. "
+                "This trainer expects resumable checkpoint schema 1."
+            )
+
+        if saved.get("resume_identity") != resume_identity:
+            raise ValueError(
+                "Resume refused: the config, Git commit, training source, "
+                "manifest, split files or validity metadata differ from the "
+                "checkpoint's experiment identity."
+            )
+
+        if saved.get("device_type") != device.type:
+            raise ValueError(
+                "Resume device type differs from the checkpoint: "
+                f"saved={saved.get('device_type')}, current={device.type}."
+            )
+
+        current_cuda_names = (
+            [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())]
+            if torch.cuda.is_available()
+            else []
+        )
+        if saved.get("cuda_device_names", []) != current_cuda_names:
+            raise ValueError(
+                "CUDA GPU inventory differs from the checkpoint. Resume on "
+                "the same GPU configuration used for the original run."
+            )
+
+        model.load_state_dict(saved["model_state_dict"])
+        optimizer.load_state_dict(saved["optimizer_state_dict"])
+        train_generator.set_state(
+            saved["train_loader_generator_state"].cpu()
+        )
+
+        best_val = float(saved["best_validation_missing_l1"])
+        best_epoch = int(saved["best_epoch"])
+        completed_epoch = int(saved["completed_epoch"])
+        start_epoch = completed_epoch + 1
+        history = list(saved["history"])
+
+        if completed_epoch > epochs:
+            raise ValueError(
+                f"Checkpoint completed epoch {completed_epoch}, but the "
+                f"configured run contains only {epochs} epochs."
+            )
+
+        if not isinstance(saved.get("rng_state"), dict):
+            raise ValueError("Latest checkpoint is missing its RNG state.")
+
+        # A power loss can occur after the latest checkpoint is committed but
+        # before an improved best checkpoint is written. Recover that best
+        # checkpoint when the latest completed epoch is itself the best epoch.
+        if best_epoch > 0:
+            best_file_is_current = False
+            if output_path.is_file():
+                try:
+                    try:
+                        existing_best = torch.load(
+                            output_path, map_location="cpu", weights_only=True
+                        )
+                    except TypeError:
+                        existing_best = torch.load(output_path, map_location="cpu")
+                    best_file_is_current = (
+                        int(existing_best.get("epoch", -1)) == best_epoch
+                        and abs(
+                            float(existing_best.get("validation_missing_l1", float("inf")))
+                            - best_val
+                        ) <= 1e-12
+                    )
+                except Exception:
+                    best_file_is_current = False
+
+            if not best_file_is_current:
+                if best_epoch != completed_epoch:
+                    raise FileNotFoundError(
+                        "The best-model checkpoint is missing or stale, and the "
+                        "latest checkpoint does not contain the best epoch's "
+                        "weights. Restore the best checkpoint backup before resuming."
+                    )
+                recovered_best = {
+                    key: value
+                    for key, value in saved.items()
+                    if key not in {
+                        "history",
+                        "train_loader_generator_state",
+                        "rng_state",
+                    }
+                }
+                _atomic_torch_save(recovered_best, output_path)
+                print(f"Recovered best checkpoint from latest epoch: {output_path}")
+
+        # Reconcile CSV with the checkpoint-authoritative history.
+        _write_training_history(history_path, history)
+
+        print(f"Resuming from completed epoch: {completed_epoch}")
+        print(f"Latest checkpoint: {latest_checkpoint_path}")
+
+        # Restore global RNG last, after model construction and checkpoint setup.
+        _restore_rng_state(saved["rng_state"])
+
+    else:
+        existing_artifacts = [
+            path for path in (output_path, latest_checkpoint_path, history_path)
+            if path.exists()
+        ]
+        if existing_artifacts:
+            paths = "\n".join(str(path) for path in existing_artifacts)
+            raise FileExistsError(
+                "Training artifacts already exist. Use --resume to continue, "
+                "or move these files aside before starting a fresh run:\n"
+                f"{paths}"
+            )
 
     # --------------------------------------------------------
     # Training loop
     # --------------------------------------------------------
 
-    for epoch in range(1, epochs + 1):
+    for epoch in range(start_epoch, epochs + 1):
+        epoch_started = time.perf_counter()
 
         train_loss = _run_epoch(
             model,
@@ -851,95 +1148,90 @@ def train(
             device,
         )
 
+        epoch_seconds = time.perf_counter() - epoch_started
+
         print(
             f"Epoch {epoch:03d}/{epochs}"
             f" | train missing L1={train_loss:.6f}"
             f" | validation missing L1={val_loss:.6f}"
+            f" | seconds={epoch_seconds:.1f}"
         )
 
-        # ----------------------------------------------------
-        # Select the best checkpoint using validation only
-        # ----------------------------------------------------
-
-        if val_loss < best_val:
-
+        improved = val_loss < best_val
+        if improved:
             best_val = val_loss
             best_epoch = epoch
 
-            checkpoint = {
-                # Model architecture and parameters.
-                "model_state_dict": model.state_dict(),
-                "model_name": "UNet",
-                "in_channels": in_channels,
-                "out_channels": out_channels,
-                "include_validity_channel": include_validity_channel,
-                "base_channels": base_channels,
+        history.append({
+            "epoch": int(epoch),
+            "train_missing_l1": float(train_loss),
+            "validation_missing_l1": float(val_loss),
+            "epoch_seconds": float(epoch_seconds),
+        })
+        # Shared experiment/model state for both best and latest checkpoints.
+        checkpoint = {
+            "checkpoint_schema_version": 1,
+            "model_state_dict": model.state_dict(),
+            "model_name": "UNet",
+            "in_channels": in_channels,
+            "out_channels": out_channels,
+            "include_validity_channel": include_validity_channel,
+            "base_channels": base_channels,
+            "patch_size": int(config.get("patch", {}).get("size", 256)),
+            "normalization": config.get("normalization", {}),
+            "transmission": config.get("transmission", {}),
+            "dataset_version": reproducibility["dataset"]["dataset_version"],
+            "split_metadata": split_metadata,
+            "seed": seed,
+            "epoch": int(epoch),
+            "completed_epoch": int(epoch),
+            "train_missing_l1": float(train_loss),
+            "validation_missing_l1": float(val_loss),
+            "best_epoch": int(best_epoch),
+            "best_validation_missing_l1": float(best_val),
+            "optimizer_state_dict": optimizer.state_dict(),
+            "reproducibility": reproducibility,
+            "resume_identity": resume_identity,
+            "device_type": device.type,
+            "cuda_device_names": (
+                [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())]
+                if torch.cuda.is_available()
+                else []
+            ),
+        }
 
-                # Experiment definition.
-                "patch_size": int(
-                    config.get(
-                        "patch", {}
-                    ).get(
-                        "size", 256
-                    )
-                ),
+        # Latest checkpoint is committed first, making the completed epoch
+        # recoverable even if the process stops before CSV/best-file updates.
+        latest_checkpoint = dict(checkpoint)
+        latest_checkpoint["history"] = list(history)
+        latest_checkpoint["train_loader_generator_state"] = train_generator.get_state()
+        latest_checkpoint["rng_state"] = _capture_rng_state()
+        _atomic_torch_save(latest_checkpoint, latest_checkpoint_path)
+        print(f"  Saved resumable checkpoint: {latest_checkpoint_path}")
 
-                "normalization": config.get(
-                    "normalization", {}
-                ),
+        _write_training_history(history_path, history)
 
-                "transmission": config.get(
-                    "transmission", {}
-                ),
-
-                # Dataset and split identity.
-                "dataset_version": (
-                    reproducibility["dataset"]["dataset_version"]
-                ),
-
-                "split_metadata": split_metadata,
-
-                # Training results.
-                "seed": seed,
-                "epoch": epoch,
-                "train_missing_l1": train_loss,
-                "validation_missing_l1": val_loss,
-
-                # Optimizer state for future continuation.
-                "optimizer_state_dict": optimizer.state_dict(),
-
-                # Complete experiment provenance.
-                "reproducibility": reproducibility,
-            }
-
-            torch.save(
-                checkpoint,
-                output_path,
-            )
-
-            print(
-                f"  Saved best checkpoint: {output_path}"
-            )
+        if improved:
+            _atomic_torch_save(checkpoint, output_path)
+            print(f"  Saved best checkpoint: {output_path}")
 
     # --------------------------------------------------------
     # Training summary
     # --------------------------------------------------------
 
-    if best_epoch == 0:
+    if best_epoch == 0 or not output_path.is_file():
         raise RuntimeError(
-            "Training completed without producing a valid checkpoint"
+            "Training completed without producing a valid best-model checkpoint"
         )
 
     print("=" * 65)
     print("TRAINING COMPLETED")
     print(f"Best epoch: {best_epoch}")
-    print(
-        f"Best validation missing-region L1: {best_val:.6f}"
-    )
-    print(f"Checkpoint: {output_path}")
-    print(
-        "Test split was not used for model selection."
-    )
+    print(f"Best validation missing-region L1: {best_val:.6f}")
+    print(f"Best checkpoint: {output_path}")
+    print(f"Latest resumable checkpoint: {latest_checkpoint_path}")
+    print(f"Training history: {history_path}")
+    print("Test split was not used for model selection.")
     print("=" * 65)
 
     return output_path
@@ -967,11 +1259,18 @@ def main() -> None:
         help="Force CPU training",
     )
 
+    parser.add_argument(
+        "--resume",
+        action="store_true",
+        help="Resume from the latest completed-epoch checkpoint",
+    )
+
     args = parser.parse_args()
 
     train(
         args.config,
         cpu=args.cpu,
+        resume=args.resume,
     )
 
 
