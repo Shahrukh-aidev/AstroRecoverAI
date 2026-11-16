@@ -1,0 +1,56 @@
+
+# AstroRecoverAI HAGS-v2: Primary Validity-Aware U-Net Experiment
+# The receiver obtains V through a reliable, bit-packed metadata side-channel.
+# The U-Net receives [Y, R, V] and predicts the normalized SCI image X.
+
+project:
+  name: AstroRecoverAI-HAGS-v2
+  seed: 42
+
+dataset:
+  image_dir: data/raw/HAGS/images
+  manifest: data/processed/HAGS/hags_usable_manifest.csv
+  split_dir: data/splits
+
+normalization:
+  method: asinh
+  scale: 0.01584292672164738
+  unit: ELECTRONS/S
+
+patch:
+  size: 256
+  samples_per_image_per_epoch: 16
+  evaluation_samples_per_image: 2
+  min_valid_fraction: 0.80
+  min_missing_valid_fraction: 0.05
+  max_patch_attempts: 24
+
+transmission:
+  chunk_size: 32
+  loss_ratio: 0.30
+
+  validity_metadata:
+    enabled: true
+    source: finite_sci_and_finite_positive_wht
+    encoding: bitpacked_crc32_v1
+    delivery: reliable_side_channel
+    include_in_byte_budget: true
+    accounting_unit: one_full_observation_packet
+    output_dir: data/processed/HAGS/validity_metadata
+    manifest: data/processed/HAGS/validity_metadata/manifest.csv
+
+loader:
+  batch_size: 1
+  num_workers: 0
+  pin_memory: false
+
+model:
+  in_channels: 3
+  out_channels: 1
+  base_channels: 8
+  include_validity_channel: true
+
+training:
+  epochs: 20
+  learning_rate: 0.0001
+  checkpoint: checkpoints/hags_v2_unet_best.pt
