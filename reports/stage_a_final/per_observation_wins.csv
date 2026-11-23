@@ -1,0 +1,16 @@
+﻿metric,direction,model,observation_wins
+asinh_mae,min,unet,0
+asinh_mae,min,nafnet,0
+asinh_mae,min,restormer,25
+asinh_rmse,min,unet,0
+asinh_rmse,min,nafnet,0
+asinh_rmse,min,restormer,25
+normalized_asinh_psnr_db,max,unet,0
+normalized_asinh_psnr_db,max,nafnet,0
+normalized_asinh_psnr_db,max,restormer,25
+sci_mae,min,unet,0
+sci_mae,min,nafnet,2
+sci_mae,min,restormer,23
+sci_sum_error_percent,min,unet,8
+sci_sum_error_percent,min,nafnet,0
+sci_sum_error_percent,min,restormer,17
