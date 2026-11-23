@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "astrorecover-ai"
 version = "0.1.0"
-description = "Research scaffold for uncertainty-aware recovery of degraded scientific imagery"
+description = "Research prototype for validity-aware recovery of HST FITS imagery under simulated chunk loss"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
