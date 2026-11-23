@@ -58,3 +58,9 @@ logs/
 # Local generated HAGS diagnostics
 /reports/normalization/
 /reports/previews/
+
+# Local experiment archives and temporary packages
+/handoff_archives/
+/astrorecover_validity_patch/
+/README.txt
+*.bak.*
