@@ -7,6 +7,7 @@ from typing import Any
 from torch import nn
 
 from astrorecover.models.nafnet import NAFNet
+from astrorecover.models.restormer import Restormer
 from astrorecover.models.unet import UNet
 
 
@@ -44,11 +45,18 @@ def build_restoration_model(
         )
 
     if normalized == "restormer":
-        raise NotImplementedError(
-            "Restormer is not implemented yet. Add it as a separate model module "
-            "and register it in build_restoration_model."
+        return Restormer(
+            in_channels=in_channels,
+            out_channels=out_channels,
+            dim=int(model_config.get("dim", 16)),
+            num_blocks=tuple(model_config.get("num_blocks", (1, 1, 1, 1))),
+            num_refinement_blocks=int(model_config.get("num_refinement_blocks", 1)),
+            heads=tuple(model_config.get("heads", (1, 2, 4, 8))),
+            ffn_expansion_factor=float(model_config.get("ffn_expansion_factor", 2.0)),
+            bias=bool(model_config.get("bias", True)),
+            norm_type=str(model_config.get("norm_type", "WithBias")),
         )
 
     raise ValueError(
-        f"Unsupported restoration model {name!r}. Supported so far: UNet, NAFNet."
+        f"Unsupported restoration model {name!r}. Supported: UNet, NAFNet, Restormer."
     )
