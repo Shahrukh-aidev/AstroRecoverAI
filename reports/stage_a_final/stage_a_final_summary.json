@@ -1,0 +1,77 @@
+{
+  "test_observations_expected": 25,
+  "models": [
+    "unet",
+    "nafnet",
+    "restormer"
+  ],
+  "products_expected": 75,
+  "products_audited": 75,
+  "products_passed": 75,
+  "products_failed": 0,
+  "metric_rows_collected": 75,
+  "aggregate_metrics_generated": true,
+  "failures": [],
+  "aggregation_notes": [
+    "MAE, bias and MSE are aggregated using missing-valid-pixel counts as weights; aggregate RMSE is sqrt(weighted MSE).",
+    "PSNR is reported as mean/median/min/max of per-observation PSNR because each observation has its own valid-pixel data range.",
+    "Combined SCI sum error is computed from sums of predicted and target missing-region SCI across all observations; mean/median per-observation percentages are also reported.",
+    "The 25 frozen test observations were not used for training or checkpoint selection in this script."
+  ],
+  "aggregate_model_metrics": [
+    {
+      "model": "unet",
+      "observations": 25,
+      "missing_valid_pixels_scored": 126453164,
+      "asinh_pixel_weighted_mae": 0.5626587159849503,
+      "asinh_pixel_weighted_rmse": 0.7044610250467348,
+      "asinh_pixel_weighted_bias": 0.051306166441629435,
+      "mean_observation_psnr_db": 25.232717356315675,
+      "median_observation_psnr_db": 25.30235043797827,
+      "min_observation_psnr_db": 23.95698263479146,
+      "max_observation_psnr_db": 26.120995625435576,
+      "sci_pixel_weighted_mae": 0.025286096068974754,
+      "sci_pixel_weighted_rmse": 7.439335329342382,
+      "sci_pixel_weighted_bias": -0.005962851630066087,
+      "combined_missing_region_sci_sum_error_percent": 24.99550104389882,
+      "mean_observation_sci_sum_error_percent": 27.06196688277856,
+      "median_observation_sci_sum_error_percent": 24.86960841153
+    },
+    {
+      "model": "nafnet",
+      "observations": 25,
+      "missing_valid_pixels_scored": 126453164,
+      "asinh_pixel_weighted_mae": 0.5232377078054862,
+      "asinh_pixel_weighted_rmse": 0.6638633038483438,
+      "asinh_pixel_weighted_bias": -0.042062971006179686,
+      "mean_observation_psnr_db": 25.77028574985513,
+      "median_observation_psnr_db": 25.628093848360976,
+      "min_observation_psnr_db": 24.07978863388471,
+      "max_observation_psnr_db": 28.050085621178912,
+      "sci_pixel_weighted_mae": 0.019714785888542398,
+      "sci_pixel_weighted_rmse": 0.5838216736987851,
+      "sci_pixel_weighted_bias": -0.008752939487402559,
+      "combined_missing_region_sci_sum_error_percent": 36.69118765112206,
+      "mean_observation_sci_sum_error_percent": 39.505180245494834,
+      "median_observation_sci_sum_error_percent": 35.29596434013336
+    },
+    {
+      "model": "restormer",
+      "observations": 25,
+      "missing_valid_pixels_scored": 126453164,
+      "asinh_pixel_weighted_mae": 0.5164556378039565,
+      "asinh_pixel_weighted_rmse": 0.655447461200086,
+      "asinh_pixel_weighted_bias": 0.02035129802888685,
+      "mean_observation_psnr_db": 25.882201421481117,
+      "median_observation_psnr_db": 25.776035259934126,
+      "min_observation_psnr_db": 24.12952788975732,
+      "max_observation_psnr_db": 28.17596570062463,
+      "sci_pixel_weighted_mae": 0.018789729325783017,
+      "sci_pixel_weighted_rmse": 0.5639912384606012,
+      "sci_pixel_weighted_bias": -0.005503476036887137,
+      "combined_missing_region_sci_sum_error_percent": 23.06985810806766,
+      "mean_observation_sci_sum_error_percent": 22.31219740569657,
+      "median_observation_sci_sum_error_percent": 16.512356730474202
+    }
+  ]
+}
