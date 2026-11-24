@@ -1,0 +1,42 @@
+{
+  "project": "AstroRecoverAI",
+  "stage": "B full photometry research package",
+  "builder_version": "1.0.0",
+  "created_utc": "2026-11-24T14:15:54+00:00",
+  "protocol_sha256": "b9be3e9bebe455d5a3696e804f55885a22a82b2c36ce02018184abbd0527173a",
+  "n_observations": 25,
+  "n_source_rows": 41525,
+  "bootstrap_resamples": 20000,
+  "random_seed": 20261124,
+  "inputs": {
+    "reports\\stage_b_full\\run_state.json": "cac02908ed1c7e5cb9318f5cb5e34fe8d9eab2243a55e3100201e2284e47f9f9",
+    "data\\splits\\test.txt": "4c8a7637a36f3d1303bc843bad9ffcf1273e8803e4011d35d141da469e7a5796",
+    "reports\\stage_b_full\\aggregate\\source_photometry_all.csv": "a14636fd9f1bc8a02252eaffc69218a96552e62c0b81fb118e2cd897c876b90a",
+    "reports\\stage_b_full\\aggregate\\aggregate_model_summary.csv": "35c748ac832f0d031282c453365a656044e7dfc0079f3c2f468a8383d9f5b09c",
+    "reports\\stage_b_full\\aggregate\\aggregate_coverage_stratified_summary.csv": "5d06a86f659561ea790f0e17b71da7c975b51d690f73cab476cf589065b09344",
+    "reports\\stage_b_full\\aggregate\\aggregate_brightness_stratified_summary.csv": "020b6474fd954c20bb8e8eaaa27382f9ba8046cbad2a2f053dd7d34d6697d836",
+    "reports\\stage_b_full\\aggregate\\aggregate_flag_stratified_summary.csv": "96c8e811036f7447427701c88e035dbac4f5639d066e59394b0c76c9c80a21a7",
+    "reports\\stage_b_full\\aggregate\\per_observation_coverage_summary.csv": "38725bd3c2ddbff88c193d0cd1315697cafa918740a21783f9ee16a3ab438179",
+    "reports\\stage_b_full\\aggregate\\per_observation_model_summary.csv": "14c1722bf5c3add661587eb4596d41529b06124a5b6ce42aeccfe8ac70537d2d",
+    "reports\\stage_b_full\\aggregate\\per_observation_subgroup_summary.csv": "a98946c469dbf12a7a47048c9eb9636c413a6ad29fc7395a267d6b532b8190fe"
+  },
+  "outputs": [
+    "STAGE_B_RESEARCH_RESULTS.md",
+    "fig01_equal_field_mean_mae.png",
+    "fig02_paired_field_differences.png",
+    "fig03_coverage_population.png",
+    "fig04_zero_kron_unet_vs_nafnet_fields.png",
+    "per_observation_coverage_summary.csv",
+    "per_observation_model_summary.csv",
+    "per_observation_subgroup_summary.csv",
+    "pooled_brightness_stratified_summary.csv",
+    "pooled_coverage_stratified_summary.csv",
+    "pooled_flag_stratified_summary.csv",
+    "pooled_model_summary.csv",
+    "research_equal_observation_summary.csv",
+    "research_paired_statistics.csv",
+    "research_zero_kron_influence_all_fields.csv",
+    "research_zero_kron_influence_summary.json"
+  ],
+  "note": "Post-processing only; no Stage A inference, Stage B photometry, FITS products, checkpoints, or frozen test split were modified."
+}
