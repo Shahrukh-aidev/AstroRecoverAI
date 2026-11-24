@@ -64,3 +64,9 @@ logs/
 /astrorecover_validity_patch/
 /README.txt
 *.bak.*
+
+# AstroRecoverAI Stage B generated artifacts
+/reports/stage_b_pilot/
+/reports/stage_b_full/per_observation/
+/reports/stage_b_full/aggregate/
+/reports/stage_b_full/run_state.json

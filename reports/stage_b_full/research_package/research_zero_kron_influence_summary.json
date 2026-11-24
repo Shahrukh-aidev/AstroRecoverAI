@@ -1,0 +1,57 @@
+{
+  "n_observations": 25,
+  "mean_paired_difference_pp": 8.685076082880066,
+  "median_paired_difference_pp": 1.8760737127885534,
+  "trimmed_mean_10pct_paired_difference_pp": 5.198388235802504,
+  "unet_field_wins": 11,
+  "nafnet_field_wins": 14,
+  "ties": 0,
+  "largest_absolute_differences": [
+    {
+      "observation": "hlsp_hags_hst_acs_arp-madore0409-563_f606w_v1_drz",
+      "unet_mean_absolute_error_pct": 171.2481792384212,
+      "nafnet_mean_absolute_error_pct": 101.91886222137265,
+      "restormer_mean_absolute_error_pct": 80.80205625171749,
+      "unet_minus_nafnet_pp_positive_means_nafnet_lower": 69.32931701704854,
+      "unet_minus_restormer_pp_positive_means_restormer_lower": 90.4461229867037,
+      "nafnet_minus_restormer_pp_positive_means_restormer_lower": 21.11680596965516
+    },
+    {
+      "observation": "hlsp_hags_hst_acs_arp-madore2254-373_f606w_v1_drz",
+      "unet_mean_absolute_error_pct": 150.12864301627786,
+      "nafnet_mean_absolute_error_pct": 97.41510706877006,
+      "restormer_mean_absolute_error_pct": 82.70092598967399,
+      "unet_minus_nafnet_pp_positive_means_nafnet_lower": 52.71353594750781,
+      "unet_minus_restormer_pp_positive_means_restormer_lower": 67.42771702660387,
+      "nafnet_minus_restormer_pp_positive_means_restormer_lower": 14.714181079096065
+    },
+    {
+      "observation": "hlsp_hags_hst_acs_arp200_f606w_v1_drz",
+      "unet_mean_absolute_error_pct": 139.17568645205196,
+      "nafnet_mean_absolute_error_pct": 97.2230945778431,
+      "restormer_mean_absolute_error_pct": 84.31457659944051,
+      "unet_minus_nafnet_pp_positive_means_nafnet_lower": 41.95259187420886,
+      "unet_minus_restormer_pp_positive_means_restormer_lower": 54.86110985261145,
+      "nafnet_minus_restormer_pp_positive_means_restormer_lower": 12.908517978402585
+    },
+    {
+      "observation": "hlsp_hags_hst_acs_arp-madore1705-773_f606w_v1_drz",
+      "unet_mean_absolute_error_pct": 125.9281688451445,
+      "nafnet_mean_absolute_error_pct": 97.99613992741044,
+      "restormer_mean_absolute_error_pct": 87.0696630609436,
+      "unet_minus_nafnet_pp_positive_means_nafnet_lower": 27.93202891773406,
+      "unet_minus_restormer_pp_positive_means_restormer_lower": 38.8585057842009,
+      "nafnet_minus_restormer_pp_positive_means_restormer_lower": 10.926476866466842
+    },
+    {
+      "observation": "hlsp_hags_hst_acs_arp279_f606w_v1_drz",
+      "unet_mean_absolute_error_pct": 129.12897601821257,
+      "nafnet_mean_absolute_error_pct": 101.23706528014799,
+      "restormer_mean_absolute_error_pct": 84.35521108250045,
+      "unet_minus_nafnet_pp_positive_means_nafnet_lower": 27.89191073806458,
+      "unet_minus_restormer_pp_positive_means_restormer_lower": 44.77376493571212,
+      "nafnet_minus_restormer_pp_positive_means_restormer_lower": 16.88185419764754
+    }
+  ],
+  "interpretation": "Mean favors NAFNet if positive, but rank/sign tests determine whether the advantage is consistent; do not remove influential fields from the primary analysis."
+}
