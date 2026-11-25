@@ -1,0 +1,55 @@
+{
+  "stage": "C2 validation-only uncertainty analysis",
+  "observations": 24,
+  "models": [
+    "unet",
+    "nafnet",
+    "restormer"
+  ],
+  "uncertainty_definition": "Population standard deviation (ddof=0) across the three deterministic model predictions in asinh(SCI/scale) space.",
+  "primary_error_target": "Absolute error of the arithmetic mean of the three model predictions against the known original SCI target, in asinh-normalized space.",
+  "secondary_error_target": "Mean absolute error of the three individual model predictions against the same target.",
+  "correlation_and_ranking_metrics": "Deterministic random sample of up to 50000 reconstructed pixels per observation.",
+  "uncertainty_deciles": "Computed from all reconstructed valid pixels separately within each observation.",
+  "test_split_used": false,
+  "metrics_macro_across_observations": {
+    "spearman_uncertainty_vs_ensemble_mean_abs_error": {
+      "n_observations": 24,
+      "mean": -0.022731857885003853,
+      "median": -0.01214204391206714,
+      "min": -0.123265124329687,
+      "max": 0.017692325095319456
+    },
+    "spearman_uncertainty_vs_mean_member_abs_error": {
+      "n_observations": 24,
+      "mean": 0.009946223526270274,
+      "median": 0.011942025270571048,
+      "min": -0.045639255694972146,
+      "max": 0.07466940949071013
+    },
+    "roc_auc_top10pct_ensemble_error": {
+      "n_observations": 24,
+      "mean": 0.5020948985166602,
+      "median": 0.5073799029006523,
+      "min": 0.4138990731534582,
+      "max": 0.5476281710913146
+    },
+    "average_precision_top10pct_ensemble_error": {
+      "n_observations": 24,
+      "mean": 0.10458129089950848,
+      "median": 0.10442916435294819,
+      "min": 0.0924341191119609,
+      "max": 0.12384511254645354
+    },
+    "precision_high_error_in_top10pct_uncertainty": {
+      "n_observations": 24,
+      "mean": 0.09200000000000001,
+      "median": 0.09140000000000001,
+      "min": 0.0578,
+      "max": 0.1248
+    }
+  },
+  "observations_with_positive_spearman_primary": 5,
+  "observations_with_auc_above_chance": 16,
+  "caution": "Three-model disagreement is an empirical uncertainty proxy, not a calibrated probability of pixel error or a pure epistemic-uncertainty estimate. Validation results must not be presented as test performance."
+}

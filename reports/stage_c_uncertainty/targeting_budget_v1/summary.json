@@ -1,0 +1,29 @@
+{
+  "stage": "Stage C validation chunk-targeting budget diagnostic",
+  "observations": 24,
+  "budgets": [
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3
+  ],
+  "scores": [
+    "mean_uncertainty",
+    "p90_uncertainty"
+  ],
+  "targets": {
+    "ensemble": "High-error chunks by ensemble mean absolute error",
+    "individual_models": "High-error chunks by mean individual-model absolute error"
+  },
+  "selection": "Highest disagreement chunks selected independently within each observation.",
+  "aggregation": "Metrics macro-averaged across 24 validation observations.",
+  "test_split_used": false,
+  "input": "C:\\AstroRecoverAI\\reports\\stage_c_uncertainty\\chunk_diagnostics_32px_v1\\chunk_level_values.csv",
+  "outputs": [
+    "targeting_budget_by_observation.csv",
+    "targeting_budget_macro_summary.csv"
+  ],
+  "caution": "Ranking and budget-selection diagnostics do not prove calibrated uncertainty or improvement from refinement. Any selected policy must be frozen before test evaluation."
+}

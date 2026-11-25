@@ -1,0 +1,19 @@
+{
+  "stage": "AstroRecoverAI Stage C operational quality-control export",
+  "observations": 24,
+  "chunk_size_pixels": 32,
+  "minimum_valid_reconstructed_pixels": 128,
+  "ranking_score": "Mean population standard deviation across U-Net, NAFNet, and Restormer predictions in normalized asinh SCI space.",
+  "ranking_scope": "Independently within each observation.",
+  "priority_policy": "Highest disagreement 10% of eligible chunks.",
+  "review_policy": "Highest disagreement 25% of eligible chunks.",
+  "coordinate_convention": "Zero-based pixel coordinates; end coordinates are exclusive. Bounds represent nominal 32x32 chunk extents.",
+  "ground_truth_error_columns_used": false,
+  "test_split_used": false,
+  "outputs": [
+    "qc_chunks_ranked.csv",
+    "qc_observation_summary.csv",
+    "qc_summary.json"
+  ],
+  "interpretation": "These are relative model-disagreement review flags, not calibrated probabilities, verified errors, or automatic instructions to modify reconstructed pixels."
+}

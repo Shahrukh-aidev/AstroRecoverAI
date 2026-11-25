@@ -1,0 +1,37 @@
+{
+  "stage": "Stage C selective model-routing feasibility",
+  "observations": 24,
+  "baseline": "U-Net prediction across all eligible chunks",
+  "replacement_candidates": [
+    "nafnet",
+    "restormer",
+    "peer_mean",
+    "ensemble"
+  ],
+  "selection_scores": [
+    "full_three_model_std",
+    "unet_to_peer_mean_gap",
+    "peer_gap_without_unet",
+    "random_control"
+  ],
+  "budgets": [
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3
+  ],
+  "random_control_repeats_per_observation": 20,
+  "transmission_chunk_size": 32,
+  "minimum_reconstructed_valid_pixels_per_chunk": 128,
+  "evaluation_spaces": {
+    "asinh": "Absolute error in asinh(SCI / scale) space.",
+    "sci": "Absolute error in original SCI units."
+  },
+  "scale": 0.01584292672164738,
+  "selection": "Select highest-scoring eligible transmission chunks independently within each observation.",
+  "replacement": "Replace U-Net predictions inside selected chunks using an already-generated alternative prediction.",
+  "test_split_used": false,
+  "caution": "This is a validation-only routing control, not a new inference pass. It reuses existing predictions and does not demonstrate that additional-context iterative reconstruction will improve the scientific image."
+}

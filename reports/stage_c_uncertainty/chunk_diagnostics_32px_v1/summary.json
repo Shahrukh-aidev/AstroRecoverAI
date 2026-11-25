@@ -1,0 +1,133 @@
+{
+  "stage": "Stage C chunk-level uncertainty diagnostic",
+  "observations": 24,
+  "models": [
+    "unet",
+    "nafnet",
+    "restormer"
+  ],
+  "chunk_size_pixels": 32,
+  "minimum_pixels_per_chunk": 128,
+  "evaluation_unit": "Original 32x32 transmission chunks",
+  "uncertainty_definition": "Mean or 90th-percentile of pixel-level three-model population standard deviation within each chunk.",
+  "error_targets": {
+    "ensemble": "Mean absolute error of the arithmetic mean of the three predictions within each chunk.",
+    "individual_models": "Mean of the three individual-model absolute errors within each chunk."
+  },
+  "test_split_used": false,
+  "macro_metrics_across_observations": {
+    "mean_uncertainty_vs_ensemble_error_spearman": {
+      "n_observations": 24,
+      "mean": -0.02135477603143267,
+      "median": 0.004623426030105101,
+      "min": -0.6414274238896633,
+      "max": 0.33635166952252343
+    },
+    "mean_uncertainty_vs_ensemble_error_roc_auc": {
+      "n_observations": 24,
+      "mean": 0.599979108151479,
+      "median": 0.595822808705996,
+      "min": 0.36785498220640567,
+      "max": 0.7673708565072302
+    },
+    "mean_uncertainty_vs_ensemble_error_average_precision": {
+      "n_observations": 24,
+      "mean": 0.15116318851040003,
+      "median": 0.14898237456981805,
+      "min": 0.10451933191108316,
+      "max": 0.2316689063244858
+    },
+    "mean_uncertainty_vs_ensemble_error_precision_at_top10": {
+      "n_observations": 24,
+      "mean": 0.13101673360107094,
+      "median": 0.123,
+      "min": 0.068,
+      "max": 0.222
+    },
+    "mean_uncertainty_vs_mean_member_error_spearman": {
+      "n_observations": 24,
+      "mean": 0.02407899525411351,
+      "median": 0.060366004478841925,
+      "min": -0.5843940141016064,
+      "max": 0.37539789583010064
+    },
+    "mean_uncertainty_vs_mean_member_error_roc_auc": {
+      "n_observations": 24,
+      "mean": 0.6263026297160931,
+      "median": 0.626773604030364,
+      "min": 0.4161459074733096,
+      "max": 0.7775314794215795
+    },
+    "mean_uncertainty_vs_mean_member_error_average_precision": {
+      "n_observations": 24,
+      "mean": 0.17967014897647612,
+      "median": 0.17678356189745628,
+      "min": 0.10897272626594948,
+      "max": 0.2753402593568894
+    },
+    "mean_uncertainty_vs_mean_member_error_precision_at_top10": {
+      "n_observations": 24,
+      "mean": 0.16018708165997322,
+      "median": 0.152,
+      "min": 0.1,
+      "max": 0.272
+    },
+    "p90_uncertainty_vs_ensemble_error_spearman": {
+      "n_observations": 24,
+      "mean": -0.02554997481214261,
+      "median": 0.01902121707367195,
+      "min": -0.6674637193109365,
+      "max": 0.33559988503372623
+    },
+    "p90_uncertainty_vs_ensemble_error_roc_auc": {
+      "n_observations": 24,
+      "mean": 0.6106768718582007,
+      "median": 0.6075267795448931,
+      "min": 0.3567998220640569,
+      "max": 0.7617521690767519
+    },
+    "p90_uncertainty_vs_ensemble_error_average_precision": {
+      "n_observations": 24,
+      "mean": 0.14657392462914196,
+      "median": 0.1412034159568151,
+      "min": 0.10318579035402743,
+      "max": 0.23098689608043707
+    },
+    "p90_uncertainty_vs_ensemble_error_precision_at_top10": {
+      "n_observations": 24,
+      "mean": 0.12001673360107096,
+      "median": 0.113,
+      "min": 0.064,
+      "max": 0.202
+    },
+    "p90_uncertainty_vs_mean_member_error_spearman": {
+      "n_observations": 24,
+      "mean": 0.019058639753831156,
+      "median": 0.05978291888140675,
+      "min": -0.6130931130706014,
+      "max": 0.3743043343515237
+    },
+    "p90_uncertainty_vs_mean_member_error_roc_auc": {
+      "n_observations": 24,
+      "mean": 0.6362757830871723,
+      "median": 0.6370016974491097,
+      "min": 0.4030431494661922,
+      "max": 0.7712711902113459
+    },
+    "p90_uncertainty_vs_mean_member_error_average_precision": {
+      "n_observations": 24,
+      "mean": 0.1693519529437434,
+      "median": 0.1651182752089722,
+      "min": 0.11530361252108688,
+      "max": 0.27236010555124385
+    },
+    "p90_uncertainty_vs_mean_member_error_precision_at_top10": {
+      "n_observations": 24,
+      "mean": 0.14868708165997324,
+      "median": 0.14500000000000002,
+      "min": 0.096,
+      "max": 0.236
+    }
+  },
+  "caution": "This is a validation-only ranking diagnostic. A useful chunk-level association would not automatically establish calibrated uncertainty or justify second-pass refinement."
+}

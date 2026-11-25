@@ -1,0 +1,13 @@
+{
+  "validation_split": "C:\\AstroRecoverAI\\data\\splits\\val.txt",
+  "validation_products": "C:\\AstroRecoverAI\\outputs\\stage_c_validation",
+  "uncertainty_maps": "C:\\AstroRecoverAI\\outputs\\stage_c_uncertainty\\maps",
+  "chunk_size": 32,
+  "minimum_pixels_per_chunk": 128,
+  "outputs": [
+    "chunk_level_observations.csv",
+    "chunk_level_values.csv",
+    "chunk_uncertainty_deciles.csv",
+    "summary.json"
+  ]
+}

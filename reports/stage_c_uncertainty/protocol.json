@@ -1,0 +1,25 @@
+{
+  "split": "C:\\AstroRecoverAI\\data\\splits\\val.txt",
+  "validation_output_dir": "C:\\AstroRecoverAI\\outputs\\stage_c_validation",
+  "map_storage": "One compressed NPZ per observation. uncertainty_std_asinh stores values in C-order at RECOVERY_MASK==1; recovery_mask_packed and shape reconstruct the 2D map.",
+  "normalization": {
+    "transform": "asinh(SCI / scale)",
+    "scale": 0.01584292672164738,
+    "unit": "dimensionless normalized space"
+  },
+  "mask_policy": "Only originally-valid pixels in simulated missing chunks (RECOVERY_MASK==1) are scored.",
+  "models": [
+    "unet",
+    "nafnet",
+    "restormer"
+  ],
+  "sample_size": 50000,
+  "sample_seed": 20261124,
+  "outputs": [
+    "outputs/stage_c_uncertainty/maps/*_uncertainty.npz",
+    "reports/stage_c_uncertainty/observation_uncertainty_metrics.csv",
+    "reports/stage_c_uncertainty/uncertainty_deciles_by_observation.csv",
+    "reports/stage_c_uncertainty/uncertainty_decile_macro_profile.csv",
+    "reports/stage_c_uncertainty/uncertainty_validation_summary.json"
+  ]
+}
