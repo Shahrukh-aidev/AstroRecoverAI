@@ -1,0 +1,41 @@
+{
+  "stage": "Stage C fixed baseline versus adaptive routing comparison",
+  "observations": 24,
+  "fixed_baselines": [
+    "fixed_unet",
+    "fixed_nafnet",
+    "fixed_restormer",
+    "fixed_peer_mean",
+    "fixed_ensemble"
+  ],
+  "adaptive_selection_scores": [
+    "full_three_model_std",
+    "unet_to_peer_mean_gap",
+    "peer_gap_without_unet"
+  ],
+  "adaptive_replacements": [
+    "nafnet",
+    "restormer",
+    "peer_mean",
+    "ensemble"
+  ],
+  "selection_budgets": [
+    0.1,
+    0.2,
+    0.25
+  ],
+  "chunk_size_pixels": 32,
+  "minimum_valid_pixels_per_chunk": 128,
+  "evaluation_population": "Pixels in RECOVERY_MASK chunks containing at least 128 originally-valid reconstructed pixels.",
+  "normalization": {
+    "transform": "asinh(SCI / scale)",
+    "scale": 0.01584292672164738
+  },
+  "evaluation_spaces": [
+    "asinh-normalized",
+    "original SCI units"
+  ],
+  "selection_policy": "Top-scoring eligible chunks selected using prediction-only disagreement. U-Net predictions are replaced in selected chunks.",
+  "test_split_used": false,
+  "caution": "This validation experiment reuses existing model predictions. It is not an independent test evaluation and is not an actual second inference pass."
+}

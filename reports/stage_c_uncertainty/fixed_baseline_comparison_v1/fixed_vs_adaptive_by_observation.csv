@@ -1,0 +1,11 @@
+observation,evaluation_space,strategy,strategy_type,selection_score,replacement,selection_budget,evaluated_pixels,recovery_mask_pixels,evaluated_pixel_coverage,mae,mae_reduction_vs_unet_pct,mae_reduction_vs_fixed_restormer_pct,beats_fixed_restormer
+hlsp_hags_hst_acs_arp-madore0002-503_f606w_v1_drz.fits,asinh,fixed_unet,fixed_model,none,unet,,5058836,5059863,0.9997970300776918,0.5465541147041243,0.0,-5.030612466957679,False
+hlsp_hags_hst_acs_arp-madore0002-503_f606w_v1_drz.fits,asinh,fixed_nafnet,fixed_model,none,nafnet,,5058836,5059863,0.9997970300776918,0.5238895026759686,4.146819394164686,-0.6751826593679257,False
+hlsp_hags_hst_acs_arp-madore0002-503_f606w_v1_drz.fits,asinh,fixed_restormer,fixed_model,none,restormer,,5058836,5059863,0.9997970300776918,0.5203760140654884,4.7896630789811825,0.0,False
+hlsp_hags_hst_acs_arp-madore0002-503_f606w_v1_drz.fits,asinh,fixed_peer_mean,fixed_model,none,peer_mean,,5058836,5059863,0.9997970300776918,0.5197907197901332,4.896751153081949,0.11247526010710465,True
+hlsp_hags_hst_acs_arp-madore0002-503_f606w_v1_drz.fits,asinh,fixed_ensemble,fixed_model,none,ensemble,,5058836,5059863,0.9997970300776918,0.5238069831178694,4.161917543804232,-0.6593249803303326,False
+hlsp_hags_hst_acs_arp-madore0002-503_f606w_v1_drz.fits,sci,fixed_unet,fixed_model,none,unet,,5058836,5059863,0.9997970300776918,0.014064430437567381,0.0,-13.794866737422652,False
+hlsp_hags_hst_acs_arp-madore0002-503_f606w_v1_drz.fits,sci,fixed_nafnet,fixed_model,none,nafnet,,5058836,5059863,0.9997970300776918,0.01241875671984278,11.700962403204437,-0.47977216370023495,False
+hlsp_hags_hst_acs_arp-madore0002-503_f606w_v1_drz.fits,sci,fixed_restormer,fixed_model,none,restormer,,5058836,5059863,0.9997970300776918,0.012359459473704136,12.122573832134083,0.0,False
+hlsp_hags_hst_acs_arp-madore0002-503_f606w_v1_drz.fits,sci,fixed_peer_mean,fixed_model,none,peer_mean,,5058836,5059863,0.9997970300776918,0.012039942414032348,14.394383281440534,2.5852025353664514,True
+hlsp_hags_hst_acs_arp-madore0002-503_f606w_v1_drz.fits,sci,fixed_ensemble,fixed_model,none,ensemble,,5058836,5059863,0.9997970300776918,0.012329544898849205,12.335270499714927,0.24203788942855994,True
