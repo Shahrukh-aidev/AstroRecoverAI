@@ -1,95 +1,293 @@
 # AstroRecoverAI
 
-**Validity-aware recovery of astronomical image data under simulated application-level chunk loss**
+**Validity-aware reconstruction of astronomical images under simulated application-level chunk loss**
 
-AstroRecoverAI is a research prototype for studying how scientifically valid pixels can be reconstructed when portions of an astronomical image are unavailable at the receiver. The current experiment uses selected Hubble Arp Galaxy Survey (HAGS) F606W FITS observations from the Hubble Space Telescope Advanced Camera for Surveys/Wide Field Camera (HST/ACS-WFC), an explicit SCI/WHT-derived validity mask, a bit-packed validity metadata side-channel, and three compact deep-learning restoration models.
+AstroRecoverAI is a scientific-image reconstruction research system designed to recover originally valid astronomical image pixels lost through simulated application-level chunk transmission loss.
 
-> **Current status:** U-Net, NAFNet and compact Restormer training and sampled-patch test evaluation are complete. The three models were evaluated on the same 50 deterministic test patches from 25 held-out observations. Full-observation tiled reconstruction, comprehensive astrophysical validation, a fully integrated GUI and real-network testing remain future work.
+The project uses selected Hubble Arp Galaxy Survey (HAGS) F606W observations from the Hubble Space Telescope Advanced Camera for Surveys Wide Field Channel (HST/ACS-WFC).
 
-## Research objective
+It combines FITS processing, validity-aware transmission simulation, deep-learning reconstruction, full-observation inference, astronomical source-level evaluation, and experimental model-disagreement quality control.
 
-The project investigates the following problem:
+## Research status
 
-> When valid astronomical image pixels are lost during application-level chunk transmission, can a receiver reconstruct those missing values while preserving received values exactly and keeping originally invalid pixels distinct from transmission losses?
+| Stage | Research objective | Status | Evaluation split |
+|---|---|---|---|
+| Stage A | Full-observation reconstruction | Complete | Frozen test |
+| Stage B | Scientific source-level evaluation | Complete | Frozen test |
+| Stage C | Model disagreement and quality control | Complete | Validation |
+| Interactive research dashboard | Integrated FITS and model workflow | In development | Not yet validated |
 
-This is not ordinary denoising. The experiment distinguishes three pixel states:
+The three evaluated restoration models are **U-Net, NAFNet, and Restormer**.
 
-1. **Originally valid and received:** retain the received SCI value unchanged.
-2. **Originally valid and missing:** predict a replacement value.
-3. **Originally invalid:** do not infer a sky value; keep it identified as invalid.
+The selected fixed reconstruction baseline is compact Restormer with 256 × 256 inference tiles and 64-pixel overlap.
 
-The current transmission process is simulated. The project does not yet demonstrate savings over a deployed selective-retransmission protocol or performance over a real network.
+## 1. Research objective
 
-## Current experimental snapshot
+The project investigates:
 
-| Item | Current experiment |
+> When originally valid astronomical image pixels become unavailable because of simulated application-level chunk loss, can a receiver reconstruct those values while preserving received science measurements and distinguishing transmission loss from original invalidity?
+
+This is not ordinary image denoising. AstroRecoverAI distinguishes three pixel states:
+
+1. **Originally valid and received:** preserve the received SCI value exactly.
+2. **Originally valid and missing:** reconstruct the unavailable science value.
+3. **Originally invalid:** retain its invalid status and do not invent an astronomical measurement.
+
+The transmission process is simulated. The project does not claim measured performance over a deployed network or demonstrated savings from a real selective-retransmission protocol.
+
+## 2. Dataset and scientific data contract
+
+The current experiment uses 164 selected HAGS F606W observations.
+
+| Split | Observations |
 |---|---:|
-| Selected HAGS observations | 164 |
-| Training observations | 115 |
-| Validation observations | 24 |
-| Held-out test observations | 25 |
-| Test patches | 50 (2 per observation) |
-| Patch size | 256 × 256 |
-| Chunk size | 32 × 32 pixels |
-| Configured chunk-loss ratio | 0.30 |
-| Missing-valid pixels scored | 963,986 |
-| Normalization | `asinh(SCI / scale)` |
-| Asinh scale | `0.01584292672164738` |
+| Training | 115 |
+| Validation | 24 |
+| Test | 25 |
+| Total | 164 |
 
-The split is by observation, before patch sampling. The 50 test patches are deterministic sampled patches, not exhaustive full-image coverage of the 25 test FITS observations.
+Splits are performed at the observation level and stored under `data/splits/`.
 
-## Scientific data contract
+The test split is frozen for final evaluation. Stage C experiments use the separate validation split.
 
-For a FITS observation, the original-validity mask is derived from the science (`SCI`) and weight (`WHT`) arrays:
+### FITS data
 
-\[
-V = \operatorname{finite}(SCI) \land \operatorname{finite}(WHT) \land (WHT > 0).
-\]
+The system uses:
 
-Valid SCI pixels are transformed as:
+- `SCI`: astronomical science image.
+- `WHT`: original pixel-validity information.
+
+Original validity is defined as:
 
 \[
-X = \operatorname{asinh}(SCI/s), \qquad SCI = s\sinh(X),
+V = \operatorname{finite}(SCI)
+\land \operatorname{finite}(WHT)
+\land (WHT>0)
 \]
 
-where `s = 0.01584292672164738` for the current experiment.
+WHT is used for validity determination. It is not treated as an inverse-variance map or a reconstructed uncertainty estimate.
 
-The receiver/model input is `[Y, R, V]`:
+### Normalization
 
-- `Y`: received, normalized SCI image (missing positions are zero-filled in the model input).
-- `R`: received-pixel mask (`1` means received).
-- `V`: original-validity mask supplied through the validity metadata path.
-
-The model predicts one normalized SCI channel, `X_hat`. The training objective is calculated only over originally valid but missing pixels:
+Valid SCI measurements are transformed using:
 
 \[
-M = V(1-R), \qquad
-L_{missing} = \frac{\sum M|\hat X-X|}{\sum M}.
+X=\operatorname{asinh}(SCI/s)
 \]
 
-The receiver assembly rule is to preserve received valid values exactly, fill only missing valid positions, and leave originally invalid positions invalid. The current evaluation artifacts check that received pixel values are unchanged and invalid pixels remain zero in the normalized patch output.
+The inverse transform is:
 
-The validity side-channel uses the versioned `bitpacked_crc32_v1` encoding. CRC32 detects accidental corruption; it is not cryptographic authentication.
+\[
+SCI=s\sinh(X)
+\]
 
-## Model comparison
+Configured scale:
 
-All three models use the same dataset contract, train/validation/test split, sampled test patches, missing-valid-pixel objective and evaluation protocol.
+`0.01584292672164738`
 
-### Test metrics on missing-valid pixels
+Physical unit:
 
-MAE and RMSE are lower-is-better; PSNR and SSIM are higher-is-better.
+`ELECTRONS/S`
+
+### Receiver input
+
+The models receive three channels:
+
+\[
+[Y,R,V]
+\]
+
+- `Y`: normalized SCI values available at the receiver.
+- `R`: received-pixel mask.
+- `V`: original SCI/WHT validity mask.
+
+Missing and invalid input locations are zero-filled in the normalized image channel, while the separate masks preserve their distinct meanings.
+
+The model predicts one normalized SCI output channel.
+
+Training uses a missing-valid mask:
+
+\[
+M=V(1-R)
+\]
+
+and masked L1 reconstruction loss:
+
+\[
+L=
+\frac{\sum M|\hat X-X|}{\sum M}
+\]
+
+Only originally valid missing pixels contribute to the reconstruction loss.
+
+## 3. Restoration architectures
+
+### U-Net
+
+A convolutional encoder-decoder architecture with skip connections. It provides a multiscale CNN restoration baseline.
+
+Implementation: `src/astrorecover/models/unet.py`
+
+### NAFNet
+
+A compact restoration architecture using simplified restoration blocks, depth-wise convolutions, SimpleGate transformations, channel attention and residual connections.
+
+Implementation: `src/astrorecover/models/nafnet.py`
+
+The evaluated HAGS implementation is a compact NAFNet-style adaptation.
+
+### Restormer
+
+A compact four-level Transformer-based restoration architecture.
+
+Its main components are:
+
+- **MDTA:** Multi-Dconv Head Transposed Attention, which models channel relationships efficiently.
+- **GDFN:** Gated-Dconv Feed-Forward Network, which combines convolutional processing with gated feature transformations.
+
+Evaluated configuration:
+
+| Parameter | Value |
+|---|---:|
+| Initial dimension | 16 |
+| Input channels | 3 |
+| Output channels | 1 |
+| Block counts | [1, 1, 1, 1] |
+| Attention heads | [1, 2, 4, 8] |
+| Refinement blocks | 1 |
+| FFN expansion | 2.0 |
+| Parameters | 727,208 |
+
+This is a compact adaptation, not the full-width original Restormer benchmark architecture.
+
+Implementation: `src/astrorecover/models/restormer.py`
+
+All three architectures use the same HAGS input contract and missing-valid-pixel training objective.
+
+## 4. Implemented reconstruction pipeline
+
+The main processing sequence is:
+
+```mermaid
+flowchart TD
+    A["HAGS FITS observations"] --> B["SCI / WHT loading"]
+    B --> C["Original validity mask"]
+    C --> D["Asinh normalization"]
+    D --> E["Validity metadata encoding"]
+    E --> F["32x32 chunk-loss simulation"]
+    F --> G["Receiver input: Y, R, V"]
+    G --> H["U-Net / NAFNet / Restormer"]
+    H --> I["Full-observation tiled inference"]
+    I --> J["Overlap blending"]
+    J --> K["Inverse normalization"]
+    K --> L["Validity-aware SCI reconstruction"]
+    L --> M["Recovered FITS product"]
+    M --> N["Stage A: image evaluation"]
+    M --> O["Stage B: source photometry"]
+    H --> P["Stage C: disagreement analysis"]
+    P --> Q["Chunk-level QC"]
+```
+
+### Chunk-loss simulation
+
+The experiment uses:
+
+- Application chunk size: 32 × 32 pixels.
+- Requested missing-chunk ratio: 30%.
+- Deterministic missing-chunk generation.
+- Global observation-level chunk geometry for full-observation recovery.
+
+This is simulated application-level chunk loss, not real transport-layer packet loss.
+
+### Validity metadata
+
+Original validity is serialized using the versioned `bitpacked_crc32_v1` format.
+
+The metadata carries observation identity and dimensions, packed validity information, payload length and CRC32 integrity validation.
+
+CRC32 detects accidental corruption; it is not cryptographic authentication.
+
+### Full-observation tiled inference
+
+The full-observation inference implementation uses overlapping tiles because astronomical FITS observations can be larger than training patches.
+
+Selected configuration:
+
+| Parameter | Value |
+|---|---:|
+| Tile size | 256 × 256 |
+| Overlap | 64 pixels |
+| Stride | 192 pixels |
+| Chunk size | 32 pixels |
+
+Overlapping predictions are blended using a positive Hann weighting window.
+
+Only originally valid missing pixels receive reconstructed values.
+
+### FITS reconstruction
+
+The recovery pipeline creates a new FITS file while retaining copies of the original HDUs.
+
+Additional extensions:
+
+| Extension | Purpose |
+|---|---|
+| `SCI_DAMAGED` | Simulated received science image |
+| `SCI_RECOVERED` | Reconstructed science image |
+| `CHUNK_RECEIVED` | Received-chunk mask |
+| `RECOVERY_MASK` | Originally valid pixels reconstructed by the model |
+
+Original SCI and WHT data are retained. No WHT values are invented for reconstructed pixels.
+
+The main implementation is under `src/astrorecover/inference/`.
+
+## 5. Stage A — Full-observation reconstruction
+
+Stage A evaluated three restoration architectures across the 25 frozen test observations.
+
+| Item | Result |
+|---|---:|
+| Test observations | 25 |
+| Models evaluated | 3 |
+| Recovered FITS products | 75 |
+| Independent integrity audit | Passed |
+
+Each model received the same observation-level chunk-loss pattern for a given observation.
+
+The evaluation preserves received pixels and reconstructs only originally valid missing pixels.
+
+The selected fixed inference configuration is:
+
+**Restormer — 256 × 256 tiles, 64-pixel overlap, 192-pixel stride.**
+
+Implementation:
+
+`scripts/recover_hags_observation.py`
+
+Documentation:
+
+[`docs/stage_a_full_observation.md`](docs/stage_a_full_observation.md)
+
+## 6. Historical sampled-patch benchmark
+
+An earlier experiment compared the three trained models on 50 deterministic sampled test patches, two per observation.
+
+These are patch-level results, not exhaustive full-observation metrics.
+
+### Missing-valid pixel metrics
+
+MAE and RMSE are lower-is-better. PSNR and SSIM are higher-is-better.
 
 | Metric | U-Net | NAFNet | Restormer |
 |---|---:|---:|---:|
-| Normalized asinh MAE ↓ | 0.565466 | 0.520344 | **0.509307** |
-| Normalized asinh RMSE ↓ | 0.710172 | 0.655928 | **0.645524** |
-| PSNR (dB) ↑ | 25.485643 | 26.175783 | **26.314664** |
-| SSIM at missing-pixel centers ↑ | 0.250195 | 0.309416 | **0.317416** |
-| Original-SCI MAE ↓ | 0.015454 | 0.013131 | **0.012386** |
-| Original-SCI RMSE ↓ | 0.054548 | 0.049998 | **0.048751** |
-| Original-SCI mean bias (prediction − target) | -0.002514 | -0.002472 | **-0.000136** |
+| Normalized asinh MAE | 0.565466 | 0.520344 | **0.509307** |
+| Normalized asinh RMSE | 0.710172 | 0.655928 | **0.645524** |
+| PSNR (dB) | 25.485643 | 26.175783 | **26.314664** |
+| SSIM at missing-pixel centers | 0.250195 | 0.309416 | **0.317416** |
+| Original-SCI MAE | 0.015454 | 0.013131 | **0.012386** |
+| Original-SCI RMSE | 0.054548 | 0.049998 | **0.048751** |
 
-### Zero-filled baseline
+### Comparison with zero-filling
 
 | Metric | Zero-filled baseline |
 |---|---:|
@@ -99,83 +297,202 @@ MAE and RMSE are lower-is-better; PSNR and SSIM are higher-is-better.
 | SSIM at missing-pixel centers | 0.172281 |
 | Original-SCI MAE | 0.023204 |
 | Original-SCI RMSE | 0.071285 |
-| Original-SCI mean bias | -0.015350 |
 
-### Per-patch comparison against zero-filling
+By normalized asinh MAE, the number of patches outperforming zero-filling was:
 
-By normalized asinh MAE, each model outperformed zero-filling on:
-
-| Model | Patches better than zero-fill |
+| Model | Better than zero-fill |
 |---|---:|
-| U-Net | 28 / 50 (56%) |
-| NAFNet | 49 / 50 (98%) |
-| Restormer | 50 / 50 (100%) |
+| U-Net | 28 / 50 |
+| NAFNet | 49 / 50 |
+| Restormer | 50 / 50 |
 
-The per-patch result is distinct from the pooled, pixel-weighted metrics. These win counts do not establish performance on every possible HAGS observation or loss pattern.
+These findings describe the sampled-patch benchmark only. They do not replace Stage A's full-observation evaluation.
 
-### Receiver-integrity checks
+## 7. Stage B — Scientific source-level evaluation
 
-The evaluation scripts reported:
+Stage B extends image-pixel evaluation to astronomical source measurements.
 
-- 2,304,000 received pixel values checked and preserved exactly.
-- 23,894 originally invalid pixels checked and kept zero in the normalized patch artifact.
+It evaluates source photometry at fixed reference geometry derived independently from each original observation.
 
-These are implementation-integrity checks for the evaluated patch artifacts. They are not a measurement of astrophysical truth or a guarantee that predicted missing values are free of hallucinated structure.
+### Evaluation scope
 
-## Metric definitions and interpretation
+| Item | Result |
+|---|---:|
+| Frozen test observations | 25 |
+| Detected reference sources | 41,525 |
+| Completion markers passing protocol checks | 25 / 25 |
+| Failed observations | 0 |
 
-- **MAE/RMSE:** pixel-weighted across all scored missing-valid pixels.
-- **PSNR:** calculated in normalized asinh space using a common data range of `13.355051755905151`, defined as the maximum minus minimum of originally valid normalized target pixels across the evaluated patches.
-- **SSIM:** the mean of SSIM-map values at missing-valid pixel centers. It is not a full-image SSIM computed on exhaustive observations.
-- **Original-SCI errors:** predictions and targets are inverse-transformed with `s * sinh(x)` before errors are calculated.
-- **SCI sum diagnostic:** pooled sums over the scored missing-valid patch pixels are reported by the evaluator. This is not a substitute for aperture photometry or a calibrated astrophysical flux validation.
+### Measurement methodology
 
-The test set was not used for model selection. The best checkpoints were chosen using validation missing-region L1:
+The reference catalogue and source geometry are generated using the original observations.
 
-| Model | Best epoch | Best validation missing L1 |
+The measurement workflow includes:
+
+- Background estimation using Background2D.
+- Source detection using a fixed threshold and convolution kernel.
+- Segmentation and deblending.
+- Fixed-reference segmentation flux.
+- Fixed-reference Kron-aperture flux.
+- Measurement of damaged and recovered images at the same source locations.
+
+Restored images are not redetected to create new reference catalogues.
+
+WHT is used for validity determination only. The reported measurements are not aperture-corrected total astrophysical fluxes or formal photometric error estimates.
+
+### Pooled source-level results
+
+The following are pooled source-level comparisons. Fields with more detections contribute more sources.
+
+| Condition | Measurement | Mean absolute error | Flux-weighted absolute error |
+|---|---|---:|---:|
+| Damaged | Segment | 10.70% | 31.66% |
+| Damaged | Kron | 12.47% | 31.40% |
+| U-Net | Segment | 25.01% | 33.80% |
+| NAFNet | Segment | 25.41% | 26.50% |
+| Restormer | Segment | 24.21% | **22.54%** |
+| U-Net | Kron | 26.62% | 32.71% |
+| NAFNet | Kron | 23.56% | 22.91% |
+| Restormer | Kron | **21.11%** | **18.94%** |
+
+Pooled summaries must be interpreted alongside coverage-stratified and observation-level analysis.
+
+### Equal-weighted field-level comparison
+
+Each observation contributes one field-level mean.
+
+| Measurement | Coverage | U-Net | NAFNet | Restormer |
+|---|---|---:|---:|---:|
+| Segment | Partial | 29.19% | 31.71% | 29.49% |
+| Segment | Zero | 93.89% | 93.16% | **88.88%** |
+| Kron | Partial | 31.16% | 28.53% | **25.60%** |
+| Kron | Zero | 107.53% | 98.85% | **89.40%** |
+
+### Paired statistical findings
+
+The observation is the paired experimental unit, not each individual source.
+
+- **Partial segment:** U-Net and Restormer were not statistically distinguishable in the 25-field paired comparison. The mean paired difference was -0.30 percentage points, with a 95% bootstrap interval of [-1.67, 0.95] and Holm-adjusted p = 1.0. This is not an equivalence test.
+- **Zero-coverage segment:** paired comparisons supported a Restormer advantage over both alternatives.
+- **Partial Kron:** paired comparisons supported a Restormer advantage over both alternatives.
+- **Zero-coverage Kron:** paired comparisons supported a Restormer advantage over both alternatives.
+
+### Stage B conclusion
+
+Restormer is the strongest overall candidate in the completed source-level evaluation, especially for Kron-aperture measurements and zero-coverage sources.
+
+U-Net remains competitive with Restormer for partially received segment footprints.
+
+The results do not establish a universal architecture winner for every source geometry or coverage regime.
+
+Full report and supporting tables:
+
+[`reports/stage_b_full/research_package/STAGE_B_RESEARCH_RESULTS.md`](reports/stage_b_full/research_package/STAGE_B_RESEARCH_RESULTS.md)
+
+## 8. Stage C — Model disagreement and quality control
+
+Stage C uses the separate 24-observation validation split.
+
+It investigates whether disagreement between U-Net, NAFNet and Restormer predictions can help identify regions that deserve additional reconstruction-quality review.
+
+### Pixel-level disagreement
+
+The mean population standard deviation across model predictions was evaluated against known validation reconstruction errors.
+
+Results:
+
+- Mean Spearman correlation: -0.02273.
+- Mean ROC-AUC: 0.5021.
+- Mean precision in the highest uncertainty decile: approximately 9.2%.
+
+Pixel-level disagreement was not useful as a per-pixel error indicator.
+
+### Chunk-level disagreement
+
+Disagreement was aggregated over original 32 × 32 transmission chunks.
+
+| Disagreement score | Ensemble-error ROC-AUC | Individual-model-error ROC-AUC |
 |---|---:|---:|
-| U-Net | 14 | 0.588334 |
-| NAFNet | 20 | 0.524046 |
-| Restormer | 14 | 0.520199 |
+| Mean disagreement | 0.6000 | 0.6263 |
+| P90 disagreement | 0.6107 | 0.6363 |
 
-## Repository structure
+This indicates modest chunk-level ranking ability, not calibrated uncertainty.
 
-```text
-AstroRecoverAI/
-├── configs/                     # HAGS and model experiment configurations
-├── data/                        # Local data locations; large source data is not committed
-├── docs/                        # Architecture, dataset and experiment protocols
-├── reports/
-│   ├── dataset_versions/        # Versioned dataset audit metadata and split records
-│   ├── demo/                    # Small demonstration figures and records
-│   └── final_comparison/        # Three-model comparison CSV files
-├── scripts/                     # Dataset, training, smoke-test and evaluation commands
-├── src/astrorecover/
-│   ├── app/                      # Existing Streamlit application module; integration is ongoing
-│   ├── data/                     # FITS/HAGS dataset and split handling
-│   ├── degradation/              # Image and chunk degradation utilities
-│   ├── metrics/                  # Image and communication metrics
-│   ├── models/                   # U-Net, NAFNet, Restormer and model factory
-│   ├── recovery/                  # Receiver assembly and recovery policy utilities
-│   ├── training/                  # HAGS U-Net trainer and training utilities
-│   ├── transmission/              # Chunk and validity metadata handling
-│   ├── uncertainty/               # Initial uncertainty-related components
-│   └── visualization/             # Plotting utilities
-├── tests/                        # Automated tests
-├── checkpoints/                  # Local model checkpoints (ignored by Git)
-└── outputs/                      # Local predictions/evaluation artifacts (ignored by Git)
-```
+### Model-specific results
 
-## Installation
+Mean disagreement ROC-AUC for ranking model-specific chunk errors:
+
+| Target | Mean ROC-AUC |
+|---|---:|
+| U-Net | 0.70836 |
+| NAFNet | 0.60942 |
+| Restormer | 0.59232 |
+| Ensemble | 0.59998 |
+
+The strongest association was with U-Net errors.
+
+### Adaptive routing
+
+Disagreement-guided replacement of U-Net predictions with Restormer predictions improved upon the all-U-Net baseline.
+
+However, adaptive routing did not outperform fixed Restormer.
+
+Therefore, fixed Restormer remains the selected reconstruction baseline.
+
+### Expanded-context inference
+
+The existing frozen Restormer checkpoint was evaluated with larger inference tiles.
+
+| Configuration | Mean SCI MAE reduction | Observations improved |
+|---|---:|---:|
+| 256 / 64 | Reference | Reference |
+| 384 / 96 | -2.319162% | 3 / 24 |
+| 512 / 128 | -4.014043% | 1 / 24 |
+
+Larger inference tiles worsened validation reconstruction on nearly all observations.
+
+The 256 / 64 configuration remains selected for the existing checkpoint.
+
+### Operational QC export
+
+The Stage C operational quality-control export contains:
+
+- 24 validation observations.
+- 119,865 eligible chunks.
+- 11,998 priority chunks in the per-observation top 10%.
+- 29,973 review chunks in the per-observation top 25%.
+
+Files:
+
+- `qc_chunks_ranked.csv`
+- `qc_observation_summary.csv`
+- `qc_summary.json`
+
+Location:
+
+`reports/stage_c_uncertainty/quality_control_v1/`
+
+QC ranking uses model disagreement, not validation ground-truth error columns.
+
+These flags are relative review-priority indicators. They are not calibrated probabilities, verified errors or automatic instructions to modify reconstructed pixels.
+
+Full report:
+
+[`reports/stage_c_uncertainty/STAGE_C_FINAL_REPORT.md`](reports/stage_c_uncertainty/STAGE_C_FINAL_REPORT.md)
+
+## 9. Installation
 
 Python 3.10 or newer is required. Use a virtual environment.
 
 ### Linux (including Arch Linux)
 
 ```bash
+git clone https://github.com/Shahrukh-aidev/AstroRecoverAI.git
 cd AstroRecoverAI
+
 python -m venv .venv
 source .venv/bin/activate
+
 python -m pip install --upgrade pip
 python -m pip install -e ".[all]"
 ```
@@ -183,108 +500,188 @@ python -m pip install -e ".[all]"
 ### Windows PowerShell
 
 ```powershell
-cd C:\AstroRecoverAI
+git clone https://github.com/Shahrukh-aidev/AstroRecoverAI.git
+cd AstroRecoverAI
+
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
+
 python -m pip install --upgrade pip
 python -m pip install -e ".[all]"
 ```
 
-For GPU training, install a PyTorch build compatible with the target operating system, GPU and NVIDIA driver. The model smoke tests can also be run on CPU, though more slowly. Exact package versions and hardware should be recorded for strict reproduction; the project dependency ranges are not a fully locked environment.
+For GPU execution, install a PyTorch build compatible with the operating system, NVIDIA driver and GPU.
 
-## Data setup
+The exact software environment and hardware should be recorded when reproducing the reported results.
 
-The raw HAGS FITS observations are intentionally not stored in Git. Place the selected images and generated metadata at the paths expected by the active HAGS configuration. The current primary configuration expects:
+## 10. Data setup
 
-- Images: `data/raw/HAGS/images/`
-- Usable manifest: `data/processed/HAGS/hags_usable_manifest.csv`
-- Splits: `data/splits/train.txt`, `data/splits/val.txt`, `data/splits/test.txt`
-- Validity metadata manifest: `data/processed/HAGS/validity_metadata/manifest.csv`
+Raw HAGS FITS observations and trained checkpoints are not stored in the Git repository.
 
-Versioned audit metadata and split records are retained under `reports/dataset_versions/`. Keep the original downloaded FITS files unchanged. Follow [the dataset policy](docs/dataset_policy.md) for provenance, storage, validity and handling rules.
+The primary configuration expects:
 
-## Smoke tests and validation
+| Resource | Location |
+|---|---|
+| Raw images | `data/raw/HAGS/images/` |
+| Usable manifest | `data/processed/HAGS/hags_usable_manifest.csv` |
+| Training split | `data/splits/train.txt` |
+| Validation split | `data/splits/val.txt` |
+| Test split | `data/splits/test.txt` |
+| Validity metadata manifest | `data/processed/HAGS/validity_metadata/manifest.csv` |
 
-Run from the repository root after installation and data setup:
-
-```bash
-python -m pytest -q
-python -m pip check
-python scripts/smoke_test_hags.py
-python scripts/smoke_test_nafnet.py
-python scripts/smoke_test_restormer.py
-```
-
-The U-Net training module also supports a CPU smoke/training path through its `--cpu` option. The NAFNet and Restormer smoke tests perform a real HAGS batch forward/backward/optimizer step when the dataset is available; they do not train a complete model.
-
-## Training and evaluation commands
-
-Do not rerun training simply to reproduce the GUI. The best checkpoints are local experiment artifacts and are not stored in this repository.
-
-```bash
-# U-Net (HAGS validity-side-channel experiment)
-python -m astrorecover.training.train_hags_unet \
-  --config configs/hags_v2_validity_sidechannel.yaml
-
-# NAFNet
-python scripts/train_hags_nafnet.py \
-  --config configs/hags_v2_nafnet.yaml
-
-# Restormer
-python scripts/train_hags_restormer.py \
-  --config configs/hags_v2_restormer.yaml
-```
-
-Evaluate existing best checkpoints:
-
-```bash
-python scripts/evaluate_hags_unet.py
-python scripts/evaluate_hags_nafnet.py
-python scripts/evaluate_hags_restormer.py
-```
-
-Expected local checkpoint names:
+Expected local checkpoints:
 
 - `checkpoints/hags_v2_unet_best.pt`
 - `checkpoints/hags_v2_nafnet_best.pt`
 - `checkpoints/hags_v2_restormer_best.pt`
 
-Evaluation outputs are written below `outputs/evaluation/`. Training and evaluation commands require the corresponding data files and checkpoints to be present locally.
+Follow [`docs/dataset_policy.md`](docs/dataset_policy.md) for dataset provenance, storage, validity and handling rules.
 
-## Current limitations and next work
+## 11. Running and testing
 
-The following are **not yet complete** and must not be represented as completed results:
+### Automated tests
 
-1. Full-observation tiled inference and reconstructed FITS product export across the held-out observations.
-2. Comprehensive astrophysical validation (for example, aperture photometry, source detection/centroid and morphology analysis, and PSF/resolution checks).
-3. Multi-seed training and confidence intervals or other statistical uncertainty estimates.
-4. Broader comparisons with strong classical and astronomy-specific inpainting baselines.
-5. Ablations isolating the effect and byte cost of validity side-channel metadata.
-6. Real sender/receiver network experiments, measured throughput/latency, and validated selective-retransmission savings.
-7. A fully integrated multi-page GUI. A Streamlit application module exists, but the complete FITS exploration, transmission, restoration, comparison and export workflow is still under development.
-8. Validation on independent astronomical instruments/surveys to test generalization.
+Run from the repository root:
 
-The current evidence supports a **sampled-patch benchmark result under the defined simulation**, not a claim of universal astronomical recovery quality. Visual similarity metrics alone do not establish scientific fidelity. Any research novelty claim must be supported by a systematic literature review and appropriate baselines.
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+```
 
-## Dataset reference and attribution
+The latest recorded result was 42 passed tests, with one expected PSNR divide-by-zero warning for a perfect-match test.
 
-The Hubble Arp Galaxy Survey (HAGS) data are distributed as a Mikulski Archive for Space Telescopes (MAST) High-Level Science Product. The current project uses a selected subset of the survey observations; the full release describes 216 F606W images. The HAGS release page records the primary reference and data DOI and currently identifies the data products as CC BY 4.0. Consult the MAST page for required attribution and current data-use terms before redistributing data or publishing results.
+### Full-observation recovery
 
-- MAST HAGS product page: <https://archive.stsci.edu/hlsp/hags>
+The authoritative Stage A recovery entry point is:
+
+`scripts/recover_hags_observation.py`
+
+Example: run all three models on the first frozen test observation, writing to a separate demonstration directory:
+
+```powershell
+.\.venv\Scripts\python.exe .\scripts\recover_hags_observation.py `
+    --model all `
+    --tile-batch-size 2 `
+    --output-dir .\outputs\demo_reproduction
+```
+
+To process the complete frozen test split, use `--all-test` with a new output directory.
+
+Existing recovery products must not be overwritten.
+
+### Training
+
+Training entry points:
+
+- U-Net: `src/astrorecover/training/train_hags_unet.py`
+- NAFNet: `scripts/train_hags_nafnet.py`
+- Restormer: `scripts/train_hags_restormer.py`
+
+Configurations are stored under `configs/`.
+
+Do not retrain models simply to reproduce the completed evaluation. The reported experiments use the corresponding selected checkpoints.
+
+### Research evaluation
+
+Stage B implementation:
+
+- `scripts/run_stage_b_full_evaluation.py`
+- `scripts/build_stage_b_research_package.py`
+
+Stage C analysis scripts:
+
+- `scripts/build_stage_c_uncertainty.py`
+- `scripts/analyze_stage_c_chunk_uncertainty.py`
+- `scripts/analyze_stage_c_model_specific_errors.py`
+- `scripts/analyze_stage_c_leave_one_out.py`
+- `scripts/evaluate_stage_c_targeting_budgets.py`
+- `scripts/evaluate_stage_c_selective_routing.py`
+- `scripts/compare_stage_c_fixed_vs_adaptive.py`
+- `scripts/export_stage_c_quality_control.py`
+
+Refer to the corresponding research protocols and reports before rerunning experiments. The frozen test split must remain evaluation-only.
+
+## 12. Repository structure
+
+```text
+AstroRecoverAI/
+├── configs/                  # Dataset and model configurations
+├── data/                     # Local HAGS data, manifests and splits
+├── docs/                     # Architecture and research protocols
+├── reports/
+│   ├── stage_b_full/          # Stage B scientific research package
+│   ├── stage_c_uncertainty/   # Stage C diagnostics and QC exports
+│   └── stage_a/               # Stage A documentation and results
+├── scripts/                  # Training, recovery and research workflows
+├── src/astrorecover/
+│   ├── app/                   # Early Streamlit scaffold
+│   ├── data/                  # FITS loading and HAGS dataset
+│   ├── degradation/           # Corruption and chunk masks
+│   ├── inference/              # Checkpoint loading, tiled inference, FITS recovery
+│   ├── metrics/                # Image and communication metrics
+│   ├── models/                 # U-Net, NAFNet, Restormer
+│   ├── recovery/               # Validity-aware reconstruction
+│   ├── training/               # Training objectives and optimization
+│   ├── transmission/           # Chunk geometry and validity metadata
+│   ├── uncertainty/            # Uncertainty-related utilities
+│   └── visualization/          # Plotting functions
+├── tests/                     # Automated tests
+├── checkpoints/               # Local checkpoints, not committed
+└── outputs/                   # Local recovery outputs, not committed
+```
+
+## 13. Limitations and future work
+
+The following areas remain open research or integration work:
+
+1. A fully integrated multi-page Streamlit dashboard for trained-model inference and FITS exploration.
+2. Further independent scientific validation and external instrument/survey generalization.
+3. Formal uncertainty calibration against independent error observations.
+4. Hallucination and source-structure preservation analysis.
+5. Additional morphology, PSF and resolution validation.
+6. Real sender/receiver network experiments and measured transport performance.
+7. Additional training experiments justified by validation evidence.
+
+The present evidence does not establish universal astronomical reconstruction quality.
+
+The source-level results are specific to the evaluated HAGS observations, F606W filter, reference catalogue, degradation configuration and photometry protocol.
+
+## 14. Research integrity
+
+- Keep training, validation and test observations disjoint.
+- Use validation data for checkpoint selection and experimental development.
+- Do not tune using frozen test results.
+- Evaluate architectures using consistent masks, source geometry and metrics.
+- Preserve original SCI and WHT data.
+- Distinguish received, reconstructed and originally invalid pixels.
+- Do not interpret WHT as reconstructed uncertainty.
+- Do not describe disagreement as calibrated confidence.
+- Do not claim adaptive routing outperforms fixed Restormer.
+- Report evaluation scope and aggregation method alongside every metric.
+- Preserve failed cases and limitations as part of the research record.
+
+## 15. Documentation and research reports
+
+| Document | Contents |
+|---|---|
+| [`docs/architecture.md`](docs/architecture.md) | Implemented system architecture |
+| [`docs/dataset_policy.md`](docs/dataset_policy.md) | Dataset and data integrity rules |
+| [`docs/experiment_protocol.md`](docs/experiment_protocol.md) | Experimental protocol |
+| [`docs/stage_a_full_observation.md`](docs/stage_a_full_observation.md) | Full-observation recovery |
+| [`reports/stage_b_full/research_package/STAGE_B_RESEARCH_RESULTS.md`](reports/stage_b_full/research_package/STAGE_B_RESEARCH_RESULTS.md) | Scientific source-level evaluation |
+| [`reports/stage_c_uncertainty/STAGE_C_FINAL_REPORT.md`](reports/stage_c_uncertainty/STAGE_C_FINAL_REPORT.md) | Disagreement and QC experiments |
+
+## 16. Dataset attribution
+
+The Hubble Arp Galaxy Survey (HAGS) is distributed as a Mikulski Archive for Space Telescopes (MAST) High-Level Science Product.
+
+Consult the MAST release page for the current attribution and data-use terms.
+
+- [MAST HAGS product page](https://archive.stsci.edu/hlsp/hags)
 - HAGS data DOI: `10.17909/htjd-bj10`
 - Primary publication DOI: `10.17909/176w-p735`
 
-## Research integrity
+The repository license does not grant rights to redistribute external HAGS/MAST data.
 
-- Keep train, validation and test observations disjoint.
-- Use validation data for checkpoint selection; do not tune using test results.
-- Use identical test patches, masks and metric definitions for architecture comparisons.
-- Report the evaluation scope and aggregation method with every metric table.
-- Preserve originals and distinguish received, reconstructed and originally invalid pixels.
-- Record configuration, code revision, dataset/split identity, hardware and checkpoint provenance.
-- Retain failed cases and limitations alongside favorable examples.
-- Do not describe simulated chunk loss as real network performance.
+## 17. License
 
-## License
-
-See [LICENSE](LICENSE). Check source dataset terms separately; the repository license does not grant rights to redistribute external HAGS/MAST data.
+See [`LICENSE`](LICENSE).
