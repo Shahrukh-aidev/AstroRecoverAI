@@ -1,11 +1,11 @@
-# Git and GitHub workflow for a three-person team
+# Git and GitHub workflow
 
 ## Branch rules
 
 - `main`: integrated, tested, runnable code.
 - Feature branch examples: `feat/chunk-loss-simulator`, `feat/unet-baseline`, `feat/fits-loader`, `fix/metric-range`.
 - One issue/task per branch where practical; keep changes focused.
-- Open a pull request, summarize the change, include test results, and ask another teammate to review.
+- Open a pull request (or review your own diff before merging), summarize the change, and include test results.
 - Never commit datasets, generated model weights, `.env`, API tokens, or personal credentials.
 
 ## Daily workflow
@@ -30,4 +30,4 @@ git pull --ff-only origin main
 git branch -d feat/short-description
 ```
 
-If you are the only one working on a tiny prototype, direct commits to `main` are possible, but use feature branches once all three teammates are contributing. Do not run `git push --force` on shared branches unless the team has explicitly agreed to recover from a known problem.
+For a tiny change, direct commits to `main` are possible, but feature branches keep the history easier to review. Before the first commit on any shared or laboratory computer, check which identity Git will use (`git config user.name` and `git config user.email`) and set the repository-local identity if it is wrong. Do not run `git push --force` unless you are deliberately correcting history and have checked the remote first.

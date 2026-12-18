@@ -9,7 +9,7 @@ description = "Research prototype for validity-aware recovery of HST FITS imager
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
-authors = [{name = "AstroRecover AI Team"}]
+authors = [{name = "Shahrukh Rind"}]
 dependencies = [
   "numpy>=1.24",
   "Pillow>=10.0",

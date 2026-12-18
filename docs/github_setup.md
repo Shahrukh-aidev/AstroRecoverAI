@@ -1,4 +1,4 @@
-# GitHub setup: first push and team collaboration
+# GitHub setup: first push and daily workflow
 
 ## 1. Configure Git once on each computer
 
@@ -8,7 +8,7 @@ git config --global user.name "Your Name"
 git config --global user.email "your-github-email@example.com"
 ```
 
-Use an email address associated with your GitHub account. Git identity labels commits; it is not GitHub authentication.
+Use an email address associated with your GitHub account. Git identity labels commits; it is not GitHub authentication. On a shared or laboratory computer, set the identity for this repository only (`git config --local user.name ...` and `git config --local user.email ...`) and check it with `git config user.name` and `git config user.email` before the first commit, because a global identity left by another user will be recorded on your commits.
 
 ## 2. Set up SSH authentication (recommended for repeated pushes)
 
@@ -37,7 +37,7 @@ Follow GitHub's official SSH documentation if setup differs: https://docs.github
 
 ## 3. Create the empty GitHub repository
 
-On GitHub, create a repository named `AstroRecoverAI`. A private repository is a sensible default while your team is developing; make it public later only when your course rules and dataset licenses allow it. **Do not initialize it with a README, license or .gitignore**, because this local scaffold already contains those files.
+On GitHub, create a repository named `AstroRecoverAI`. A private repository is a sensible default while the project is in development; make it public later only when your course rules and dataset licenses allow it. **Do not initialize it with a README, license or .gitignore**, because this local scaffold already contains those files.
 
 ## 4. Make the first push from the project root
 
@@ -57,11 +57,9 @@ git push -u origin main
 
 Replace `YOUR_USERNAME` with the GitHub account or organization that owns the repository. If `git remote add origin` says origin already exists, inspect it with `git remote -v` before changing anything. Confirm the repository page shows your files after the push.
 
-## 5. Invite both teammates
+## 5. Clone on another computer
 
-On the GitHub repository, open **Settings → Collaborators** (the exact menu label may vary) and invite both teammates. They must accept the invitation. For a private repository, they need access before cloning/pushing.
-
-Each teammate then runs:
+To work on the project from a second computer, clone it there (for a private repository, that computer needs your SSH key or other access). If you later decide to add collaborators, open **Settings → Collaborators** (the exact menu label may vary). The clone commands are:
 
 ```bash
 git clone git@github.com:YOUR_USERNAME/AstroRecoverAI.git
@@ -93,7 +91,7 @@ git commit -m "feat: add deterministic chunk loss simulation"
 git push -u origin feat/chunk-loss-simulator
 ```
 
-Open a Pull Request on GitHub. Ask a teammate to review it and verify the tests pass. Merge into `main` only when the change is understood and runnable.
+Open a Pull Request on GitHub, review the diff yourself, and verify the tests pass. Merge into `main` only when the change is understood and runnable.
 
 After the PR is merged:
 
